@@ -65,6 +65,7 @@ The theme works without extra plugins. These plugins are only recommended if you
 - `Dataview` if you want result tables like the ones shown in the demo captures
 - `Agent Client` if you want matching visual treatment for chat controls
 - `make.md` if you want the `Navigator` panel layout shown in the author's workspace
+- [`Writing Tracker`](https://github.com/saint0721/writing-tracker) (separate plugin by the same author) if you write long documents: a side panel that shows how sentences connect, what each claim stands on, and a document map. It takes its colors and fonts from this theme and knows the theme's boxes and SRP Citations references
 
 ### Optional plugin-specific styling
 
