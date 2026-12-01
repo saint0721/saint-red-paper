@@ -104,7 +104,7 @@ Saint Red Paper includes options for writing notes that read and print like a pa
 | Section | Option | What it does | Default |
 | --- | --- | --- | --- |
 | Links and Tags | Link color preset | `Theme red` or `Academic blue` for links and citation numbers | Theme red |
-| Tables | Table style | `Paper` or `IEEE` (rules above and below the header and after the last row, width fits the content) | Paper |
+| Tables | Table style | `Paper`, `IEEE` (rules above and below the header and after the last row, width fits the content), or `Booktabs` (heavy top and bottom rules, a light rule under the header, no rules between rows). One note can opt in with `cssclasses: [booktabs]` | Paper |
 | PDF export | Keep blocks together in PDF | Headings never sit alone at the bottom of a page; short tables, figures, callouts, and code stay on one page; long tables repeat their header | On |
 | Academic | Break Korean lines between words | Korean text wraps between words, so a word is never split across lines | On |
 | Academic | Justify body text | Paragraphs and list items align to both edges | Off |
@@ -114,6 +114,7 @@ Saint Red Paper includes options for writing notes that read and print like a pa
 | Academic | Reference list layout | A list right after a heading named References, Bibliography, 참고문헌, or 출처 drops its bullets and uses a hanging indent | On |
 | Academic | Number headings, tables, and figures in PDF | H2 becomes `1.`, H3 `1.1`, tables and images get `Table n` / `Figure n` | Off |
 | Academic | Table label / Figure label | Words used in those labels, for example `Tab.` and `Fig.`, or `표` and `그림` | Table / Figure |
+| Academic | Box / Definition / Hypothesis / Research question label | Words before a box number, for example `가설` and `연구질문` | Box / Definition / Hypothesis / Research Question |
 | Academic | Plain internal links in PDF | Links to other notes print as plain text, since they do not open outside the vault | Off |
 | Academic | Horizontal rule starts a new PDF page | A `---` line becomes a page break in PDF | Off |
 | Academic | Paper title in PDF | A leading `# Title` (or the exported file name) prints centered and larger | Off |
@@ -155,6 +156,35 @@ As @tab:layers and @fig:cell show, ...
 
 Write the reference numbers as `\[1\]` so Obsidian does not read `[1]` as a checkbox.
 
+### Boxes for premises, definitions, hypotheses, and research questions
+
+Four callouts share one quiet frame in the style of LaTeX `amsthm`: a faint wash, square corners, a dashed grey rule, an italic title led by a small red square with a short red rule under it, and red list markers. A box is not split across PDF pages.
+
+```md
+> [!box] The biggest problem
+> Plain box: unnumbered, cited by its title.
+
+> [!hypothesis] Main hypothesis {#hyp:main}
+> A structured prior adapts with fewer trials than a larger one.
+
+> [!rq] Core question {#rq:core}
+> Is the cost of adapting set by the size of the prior or by its structure?
+
+> [!definition] Local update {#def:local}
+> Fixing only the part that changed.
+
+As @hyp:main predicts, ... @rq:core asks ...
+```
+
+| You write | You see |
+| --- | --- |
+| `> [!box] Title` | An unnumbered box with its title |
+| `> [!definition]`, `> [!hypothesis]`, `> [!rq]` | `Definition 1.`, `Hypothesis 1.`, `Research Question 1.` before the title, numbered per kind in reading order (labels in Style Settings) |
+| `{#hyp:name}` (or `box:`, `def:`, `rq:`) at the end of the title line | A name for the box (hidden in the view) |
+| `@hyp:name` in the text | `Hypothesis 1` (a plain box shows its title); a particle glued to the reference, as in `@hyp:main은`, stays plain text |
+
+Numbers and references need SRP Citations; without it the boxes keep their frame and titles.
+
 ### Companion plugin: SRP Citations
 
 An Obsidian theme is CSS only: it can style what Obsidian puts on the page, but it cannot run code or install a plugin for you. So the features that need to read the note (citations, captions, cross-references, renumbering) live in the small companion plugin **SRP Citations**, shipped in this repository. Without it, the theme still colors citation numbers in Live Preview and lays out the reference list in reading view.
@@ -174,6 +204,7 @@ The plugin source is in [`plugin/srp-citations`](plugin/srp-citations).
 | Hover a citation to preview the reference | No | Yes |
 | Table and figure captions | No | Live Preview, reading view, PDF |
 | Cross-references `@tab:` / `@fig:` | No | Live Preview, reading view, PDF |
+| Box numbers and `@hyp:` / `@rq:` / `@def:` / `@box:` references | No | Live Preview, reading view, PDF |
 | Reference list layout in Live Preview | No | Yes |
 | Command `Renumber citations by first appearance` | No | Renumbers `[n]` in the text by first appearance and reorders the reference list to match; uncited entries move to the end |
 | Estimated PDF page count in the status bar | No | Yes; references are excluded, and the PDF export scale is taken into account. It runs a little low, because page breaks before headings and tables are not counted |
