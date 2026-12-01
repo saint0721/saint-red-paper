@@ -1,1 +1,7 @@
 .DS_Store
+
+# Local agent notes and browser inspection artifacts
+AGENTS.md
+.playwright-mcp/
+github-repo-main.png
+obsidian-theme-search.png

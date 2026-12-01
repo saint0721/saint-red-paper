@@ -146,8 +146,9 @@ As @tab:layers and @fig:cell show, ...
 | You write | You see |
 | --- | --- |
 | `[3]`, `[1, 2]` | A citation number in the link color |
-| `Table: caption` (or `표: 설명`) on the line above a table | A centered table title, numbered `Table 1. caption` when numbering is on |
+| `Table: caption` (or `표: 설명`), a blank line, then the table | A centered table title in the text color, numbered `Table 1. caption` when numbering is on; Live Preview collapses the blank line so the title sits on the table |
 | `![[image.png\|caption]]` | A caption under the image, numbered `Figure 1. caption` when numbering is on |
+| An image in a one-cell table (`\| ![[image.png]] \|` + `\| :---: \|`) with `Figure: caption` (or `그림: 설명`) on the line below or above | The image centered without table rules; the caption styled like a table caption and numbered with the figures |
 | `{#tab:name}`, `{#fig:name}` at the end of a caption | A name for the table or figure (hidden in the view) |
 | `@tab:name`, `@fig:name` in the text | The current number, for example `Table 1`; a name that does not exist shows in red |
 | A list under `## References` with `\[n\]` entries | A paper-style reference list |

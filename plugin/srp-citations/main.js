@@ -6,6 +6,7 @@ const CITE = /\[\d+(?:\s*[,–-]\s*\d+)*\]/g;
 const REF_LINE = /^(\s*(?:[-*+]\s+|\d+\.\s+)?)(\\?\[)(\d+)(\\?\])(\s*)(.*)$/;
 const REF_HEADING = /^#{1,6}\s+.*(references|bibliography|참고문헌|출처)/i;
 const TABLE_CAPTION = /^(\s*(?:표|Table|Tab\.)\s*[:：]\s*)(.+?)\s*$/;
+const FIG_CAPTION = /^(\s*(?:그림|Figure|Fig\.)\s*[:：]\s*)(.+?)\s*$/;
 const ID_TAG = /\s*\{#((?:tab|fig):[^}\s]+)\}/;
 const CITE_ANY = /\\?\[\d+(?:\s*[,\u2013-]\s*\d+)*\\?\]/g;
 const XREF = /@((?:tab|fig):[\w\-.ㄱ-힝]+)/g;
@@ -40,7 +41,8 @@ function collectLabels(text) {
       if (REF_LINE.test(lines[i])) refLines.add(i);
     }
   }
-  let inFence = false, inFront = lines[0] === '---', offset = 0;
+  let inFence = false, inFront = lines[0] === '---', offset = 0, figTableEnd = -1, claimedCap = -1;
+  const bare = (k) => (lines[k] || '').replace(/^(\s*>\s?)+/, '');
   for (let i = 0; i < lines.length; i++) {
     const raw = lines[i];
     const lineStart = offset;
@@ -51,6 +53,30 @@ function collectLabels(text) {
     const line = raw.replace(/^(\s*>\s?)+/, '');
     const prev = i > 0 ? lines[i - 1].replace(/^(\s*>\s?)+/, '') : '';
     if (/^\s*\|/.test(line) && !/^\s*\|/.test(prev)) {
+      let end = i;
+      while (end + 1 < lines.length && /^\s*\|/.test(bare(end + 1))) end++;
+      // A table that holds images is a figure laid out with a table (centered): its caption is `그림: …`
+      // directly above or below it, styled like a table caption, and it is numbered with the figures.
+      if (/!\[\[[^\]]+?\.(?:png|jpe?g|gif|svg|webp|avif|bmp)/i.test(lines.slice(i, end + 1).join('\n'))) {
+        let cap = null;
+        for (let j = i - 1; j >= 0 && j >= i - 2; j--) {
+          const mm = FIG_CAPTION.exec(bare(j));
+          if (mm && j !== claimedCap) { cap = { line: j, above: true, ...splitId(mm[2]) }; break; }
+          if (mm) break; // that caption already belongs to the figure above
+          if (bare(j).trim()) break;
+        }
+        if (!cap) for (let j = end + 1; j < lines.length && j <= end + 2; j++) {
+          const mm = FIG_CAPTION.exec(bare(j));
+          if (mm) { cap = { line: j, above: false, ...splitId(mm[2]) }; break; }
+          if (bare(j).trim()) break;
+        }
+        const entry = { line: i, end, number: figures.length + 1, figTable: true, caption: cap ? cap.text : '', capInfo: cap, id: cap ? cap.id : null };
+        figures.push(entry);
+        if (cap && cap.id) ids.set(cap.id, { kind: 'fig', number: entry.number });
+        figTableEnd = end;
+        if (cap) claimedCap = cap.line;
+        continue;
+      }
       let cap = null;
       for (let j = i - 1; j >= 0 && j >= i - 2; j--) {
         const t = lines[j].replace(/^(\s*>\s?)+/, '');
@@ -62,6 +88,7 @@ function collectLabels(text) {
       tables.push(entry);
       if (cap && cap.id) ids.set(cap.id, { kind: 'tab', number: entry.number });
     }
+    if (i <= figTableEnd) continue;
     IMG_EMBED.lastIndex = 0;
     let m;
     while ((m = IMG_EMBED.exec(line))) {
@@ -82,6 +109,21 @@ function xrefText(id, labels) {
 }
 
 // ---------- Live Preview decorations ----------
+
+// Reading view spaces every block the same. Record how many blank lines the source has above each block
+// (data-srp-gap), so the theme can keep the spacing typed in the source: no blank line = tight, one = one line.
+let gapCache = { text: null, lines: [] };
+function markSourceGap(el, ctx) {
+  const info = ctx.getSectionInfo ? ctx.getSectionInfo(el) : null;
+  if (!info || info.lineStart === 0) return;
+  if (gapCache.text !== info.text) gapCache = { text: info.text, lines: info.text.split('\n') };
+  const lines = gapCache.lines;
+  if (/^\s*#{1,6}\s/.test(lines[info.lineStart] || '')) return;  // headings keep the theme's own spacing
+  let k = info.lineStart - 1, n = 0;
+  while (k >= 0 && !lines[k].trim()) { n++; k--; }
+  if (k < 0 || /^\s*#{1,6}\s/.test(lines[k]) || lines[k].trim() === '---') return;  // first block, or right after a heading or the frontmatter
+  el.setAttribute('data-srp-gap', String(Math.min(n, 3)));
+}
 
 class TextWidget extends WidgetType {
   constructor(text, cls) { super(); this.text = text; this.cls = cls; }
@@ -105,7 +147,14 @@ function livePreviewExtension(plugin) {
       const sel = view.state.selection.main;
       const touches = (from, to) => sel.from <= to && sel.to >= from;
       const capLines = new Map();
-      for (const t of this.labels.tables) if (t.caption) capLines.set(t.caption.line, t);
+      const gapLines = new Set();  // blank lines between a caption and its table: collapsed so the caption sits on the table
+      for (const t of this.labels.tables) if (t.caption) { capLines.set(t.caption.line, { number: t.number, re: TABLE_CAPTION, label: tableLabel, cls: 'srp-table-caption-line' }); for (let k = t.caption.line + 1; k < t.line; k++) gapLines.add(k); }
+      for (const f of this.labels.figures) if (f.figTable && f.capInfo) {
+        const c = f.capInfo;
+        capLines.set(c.line, { number: f.number, re: FIG_CAPTION, label: figureLabel, cls: 'srp-table-caption-line srp-figure-caption-line' });
+        if (c.above) for (let k = c.line + 1; k < f.line; k++) gapLines.add(k);
+        else for (let k = f.end + 1; k < c.line; k++) gapLines.add(k);
+      }
       for (const { from, to } of view.visibleRanges) {
         let pos = from;
         while (pos <= to) {
@@ -113,16 +162,17 @@ function livePreviewExtension(plugin) {
           const ranges = [];
           const t = capLines.get(line.number - 1);
           if (t && !touches(line.from, line.to)) {
-            const m = TABLE_CAPTION.exec(line.text.replace(/^(\s*>\s?)+/, ''));
+            const m = t.re.exec(line.text.replace(/^(\s*>\s?)+/, ''));
             const quote = line.text.length - line.text.replace(/^(\s*>\s?)+/, '').length;
             if (m) {
-              ranges.push([line.from, line.from, Decoration.line({ class: 'srp-table-caption-line' })]);
-              const prefix = numberingOn() ? `${tableLabel()} ${t.number}. ` : '';
+              ranges.push([line.from, line.from, Decoration.line({ class: t.cls })]);
+              const prefix = numberingOn() ? `${t.label()} ${t.number}. ` : '';
               ranges.push([line.from + quote, line.from + quote + m[1].length, Decoration.replace({ widget: new TextWidget(prefix, 'srp-caption-label') })]);
               const idm = ID_TAG.exec(line.text);
               if (idm) ranges.push([line.from + idm.index, line.from + idm.index + idm[0].length, Decoration.replace({})]);
             }
           }
+          if (gapLines.has(line.number - 1) && !touches(line.from, line.to)) ranges.push([line.from, line.from, Decoration.line({ class: 'srp-caption-gap' })]);
           if (this.labels.refLines.has(line.number - 1)) ranges.push([line.from, line.from, Decoration.line({ class: 'srp-ref-line' })]);
           CITE_ANY.lastIndex = 0;
           let c;
@@ -166,6 +216,7 @@ module.exports = class SrpCitations extends Plugin {
     this.labelCache = new Map();
 
     this.registerMarkdownPostProcessor(async (el, ctx) => {
+      markSourceGap(el, ctx);
       const file = this.app.vault.getAbstractFileByPath(ctx.sourcePath);
       const labels = file && file.extension === 'md' ? await this.labels(file) : { tables: [], figures: [], ids: new Map(), refLines: new Set() };
       this.wrapCitations(el);
@@ -249,7 +300,17 @@ module.exports = class SrpCitations extends Plugin {
     for (const p of el.querySelectorAll('p')) {
       if (p.children.length) continue;
       const m = TABLE_CAPTION.exec(p.textContent);
-      if (!m) continue;
+      const fm = m ? null : FIG_CAPTION.exec(p.textContent);
+      if (!m && !fm) continue;
+      if (fm) {
+        // only a `그림:` line that belongs to an image table; elsewhere it stays ordinary text
+        const f = info && labels.figures.find((x) => x.figTable && x.capInfo && x.capInfo.line >= info.lineStart && x.capInfo.line <= info.lineEnd);
+        if (!f) continue;
+        p.classList.add('srp-figure-caption', f.capInfo.above ? 'is-above' : 'is-below');
+        p.textContent = f.caption;
+        p.setAttribute('data-srp-number', String(f.number));
+        continue;
+      }
       const { text } = splitId(m[2]);
       p.classList.add('srp-table-caption');
       p.textContent = text;
