@@ -146,7 +146,8 @@ function markSourceGap(el, ctx) {
   const lines = gapCache.lines;
   if (/^\s*#{1,6}\s/.test(lines[info.lineStart] || '')) return;  // headings keep the theme's own spacing
   let k = info.lineStart - 1, n = 0;
-  while (k >= 0 && !lines[k].trim()) { n++; k--; }
+  if (k >= lines.length) return;  // section info from another text than the cached one (e.g. a block inside a callout)
+  while (k >= 0 && !(lines[k] || '').trim()) { n++; k--; }
   if (k < 0 || /^\s*#{1,6}\s/.test(lines[k]) || lines[k].trim() === '---') return;  // first block, or right after a heading or the frontmatter
   el.setAttribute('data-srp-gap', String(Math.min(n, 3)));
 }
@@ -242,14 +243,17 @@ module.exports = class SrpCitations extends Plugin {
     this.labelCache = new Map();
 
     this.registerMarkdownPostProcessor(async (el, ctx) => {
-      markSourceGap(el, ctx);
+      // each step on its own: one failing step must not leave the block's citations and captions unmarked
+      const step = (name, fn) => { try { return fn(); } catch (e) { console.error('srp-citations: ' + name, e); } };
+      step('gap', () => markSourceGap(el, ctx));
       const file = this.app.vault.getAbstractFileByPath(ctx.sourcePath);
-      const labels = file && file.extension === 'md' ? await this.labels(file) : { tables: [], figures: [], boxes: [], ids: new Map(), refLines: new Set() };
-      this.wrapCitations(el);
-      this.markTableCaptions(el, ctx, labels);
-      this.markFigureCaptions(el, labels);
-      this.markBoxes(el, ctx, labels);
-      this.wrapXrefs(el, labels);
+      let labels = { tables: [], figures: [], boxes: [], ids: new Map(), refLines: new Set() };
+      if (file && file.extension === 'md') { try { labels = await this.labels(file); } catch (e) { console.error('srp-citations: labels', e); } }
+      step('citations', () => this.wrapCitations(el));
+      step('table captions', () => this.markTableCaptions(el, ctx, labels));
+      step('figure captions', () => this.markFigureCaptions(el, labels));
+      step('boxes', () => this.markBoxes(el, ctx, labels));
+      step('xrefs', () => this.wrapXrefs(el, labels));
     });
     this.registerEditorExtension(livePreviewExtension(this));
 
