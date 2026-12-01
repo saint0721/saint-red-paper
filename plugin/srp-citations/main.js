@@ -7,9 +7,14 @@ const REF_LINE = /^(\s*(?:[-*+]\s+|\d+\.\s+)?)(\\?\[)(\d+)(\\?\])(\s*)(.*)$/;
 const REF_HEADING = /^#{1,6}\s+.*(references|bibliography|참고문헌|출처)/i;
 const TABLE_CAPTION = /^(\s*(?:표|Table|Tab\.)\s*[:：]\s*)(.+?)\s*$/;
 const FIG_CAPTION = /^(\s*(?:그림|Figure|Fig\.)\s*[:：]\s*)(.+?)\s*$/;
-const ID_TAG = /\s*\{#((?:tab|fig):[^}\s]+)\}/;
+const ID_TAG = /\s*\{#((?:tab|fig|box|def|hyp|rq):[^}\s]+)\}/;
 const CITE_ANY = /\\?\[\d+(?:\s*[,\u2013-]\s*\d+)*\\?\]/g;
-const XREF = /@((?:tab|fig):[\w\-.ㄱ-힝]+)/g;
+const XREF = /@((?:tab|fig|box|def|hyp|rq):[\w\-.ㄱ-힝]+)/g;
+// Theorem-like boxes (amsthm style): each kind is numbered on its own, and `{#box:id}` / `{#def:id}` / `{#hyp:id}` /
+// `{#rq:id}` on the title line lets the text cite it with @box:id etc. (cleveref style).
+const BOX_LINE = /^\s*>\s*\[!(box|definition|hypothesis|rq)\][+-]?\s*(.*)$/i;
+const BOX_KIND = { box: 'box', definition: 'def', hypothesis: 'hyp', rq: 'rq' };
+const BOX_LABEL = { box: ['--srp-box-label', 'Box'], def: ['--srp-definition-label', 'Definition'], hyp: ['--srp-hypothesis-label', 'Hypothesis'], rq: ['--srp-rq-label', 'Research Question'] };
 const IMG_EMBED = /!\[\[([^\]|]+?\.(?:png|jpe?g|gif|svg|webp|avif|bmp))(?:\|([^\]]*))?\]\]/gi;
 
 // ---------- shared: labels from the note text ----------
@@ -32,7 +37,7 @@ function isCaptionText(alt, src) {
 // Tables and image embeds in reading order, numbered the same way the theme's PDF counters do.
 function collectLabels(text) {
   const lines = text.split('\n');
-  const tables = [], figures = [], ids = new Map(), refLines = new Set();
+  const tables = [], figures = [], boxes = [], ids = new Map(), refLines = new Set();
   let refHeading = -1;
   lines.forEach((l, i) => { if (REF_HEADING.test(l)) refHeading = i; });
   if (refHeading >= 0) {
@@ -50,6 +55,14 @@ function collectLabels(text) {
     if (inFront) { if (i > 0 && raw === '---') inFront = false; continue; }
     if (/^\s*(```|~~~)/.test(raw)) { inFence = !inFence; continue; }
     if (inFence) continue;
+    const bm = BOX_LINE.exec(raw);
+    if (bm) {
+      const kind = BOX_KIND[bm[1].toLowerCase()];
+      const { text: title, id } = splitId(bm[2]);
+      const entry = { line: i, kind, number: boxes.filter((x) => x.kind === kind).length + 1, title, id };
+      boxes.push(entry);
+      if (id) ids.set(id, { kind, number: entry.number, title });
+    }
     const line = raw.replace(/^(\s*>\s?)+/, '');
     const prev = i > 0 ? lines[i - 1].replace(/^(\s*>\s?)+/, '') : '';
     if (/^\s*\|/.test(line) && !/^\s*\|/.test(prev)) {
@@ -100,12 +113,25 @@ function collectLabels(text) {
       if (cap.id) ids.set(cap.id, { kind: 'fig', number: entry.number });
     }
   }
-  return { tables, figures, ids, refLines };
+  return { tables, figures, boxes, ids, refLines };
+}
+// `@hyp:main은`: ids may hold Hangul, so a particle glued to the reference is read as part of it.
+// Take the longest known id that the match starts with and leave the rest as plain text.
+function resolveXref(raw, labels) {
+  for (let n = raw.length; n > 0; n--) {
+    const txt = xrefText(raw.slice(0, n), labels);
+    if (txt) return { txt, len: n + 1 };  // + 1 for the '@'
+  }
+  return { txt: null, len: raw.length + 1 };
 }
 function xrefText(id, labels) {
   const hit = labels.ids.get(id);
   if (!hit) return null;
-  return `${hit.kind === 'tab' ? tableLabel() : figureLabel()} ${hit.number}`;
+  if (hit.kind === 'tab') return `${tableLabel()} ${hit.number}`;
+  if (hit.kind === 'fig') return `${figureLabel()} ${hit.number}`;
+  if (hit.kind === 'box') return `「${hit.title}」`;  // plain boxes are unnumbered: cite them by title
+  const [v, d] = BOX_LABEL[hit.kind] || BOX_LABEL.box;
+  return `${cssLabel(v, d)} ${hit.number}`;
 }
 
 // ---------- Live Preview decorations ----------
@@ -182,8 +208,8 @@ function livePreviewExtension(plugin) {
           XREF.lastIndex = 0;
           let x;
           while ((x = XREF.exec(line.text))) {
-            const a = line.from + x.index, z = a + x[0].length;
-            const txt = xrefText(x[1], this.labels);
+            const { txt, len } = resolveXref(x[1], this.labels);
+            const a = line.from + x.index, z = a + len;
             if (txt && !touches(a, z)) ranges.push([a, z, Decoration.replace({ widget: new TextWidget(txt, 'srp-xref') })]);
           }
           ranges.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
@@ -218,10 +244,11 @@ module.exports = class SrpCitations extends Plugin {
     this.registerMarkdownPostProcessor(async (el, ctx) => {
       markSourceGap(el, ctx);
       const file = this.app.vault.getAbstractFileByPath(ctx.sourcePath);
-      const labels = file && file.extension === 'md' ? await this.labels(file) : { tables: [], figures: [], ids: new Map(), refLines: new Set() };
+      const labels = file && file.extension === 'md' ? await this.labels(file) : { tables: [], figures: [], boxes: [], ids: new Map(), refLines: new Set() };
       this.wrapCitations(el);
       this.markTableCaptions(el, ctx, labels);
       this.markFigureCaptions(el, labels);
+      this.markBoxes(el, ctx, labels);
       this.wrapXrefs(el, labels);
     });
     this.registerEditorExtension(livePreviewExtension(this));
@@ -287,11 +314,14 @@ module.exports = class SrpCitations extends Plugin {
 
   wrapXrefs(el, labels) {
     this.wrapText(el, XREF, (m) => {
-      const txt = xrefText(m[1], labels);
+      const { txt, len } = resolveXref(m[1], labels);
       const s = document.createElement('span');
       s.className = txt ? 'srp-xref' : 'srp-xref is-unresolved';
       s.textContent = txt || m[0];
-      return s;
+      if (!txt || len === m[0].length) return s;
+      const f = document.createDocumentFragment();
+      f.append(s, m[0].slice(len));
+      return f;
     });
   }
 
@@ -318,6 +348,28 @@ module.exports = class SrpCitations extends Plugin {
         const t = labels.tables.find((x) => x.caption && x.caption.line >= info.lineStart && x.caption.line <= info.lineEnd);
         if (t) p.setAttribute('data-srp-number', String(t.number));
       }
+    }
+  }
+
+  // `> [!box] Title` callouts get a number in reading order (Box 1, Box 2 …), shown by the theme before the title
+  markBoxes(el, ctx, labels) {
+    const SEL = '.callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"])';
+    const callouts = el.matches && el.matches(SEL) ? [el] : Array.from(el.querySelectorAll(SEL));
+    if (!callouts.length || !labels.boxes) return;
+    const info = ctx.getSectionInfo ? ctx.getSectionInfo(el) : null;
+    const used = new Set();
+    for (const c of callouts) {
+      const kind = BOX_KIND[c.getAttribute('data-callout')];
+      const inner = c.querySelector('.callout-title-inner');
+      const { text: title } = splitId(inner ? inner.textContent : '');
+      const pool = labels.boxes.filter((x) => x.kind === kind && !used.has(x));
+      let b = info ? pool.find((x) => x.line >= info.lineStart && x.line <= info.lineEnd) : null;
+      if (!b) b = pool.find((x) => x.title === title) || labels.boxes.find((x) => x.kind === kind && x.title === title);
+      if (inner && inner.textContent !== title) inner.textContent = title;
+      if (!b) continue;
+      used.add(b);
+      c.setAttribute('data-srp-number', String(b.number));
+      if (inner) inner.setAttribute('data-srp-number', String(b.number));
     }
   }
 

@@ -752,6 +752,10 @@ pre[class*='language-'] {
 body {
   --srp-table-label: "Table";
   --srp-figure-label: "Figure";
+  --srp-box-label: "Box";
+  --srp-definition-label: "Definition";
+  --srp-hypothesis-label: "Hypothesis";
+  --srp-rq-label: "Research Question";
   --srp-note-width: 920px;
   --srp-inline-title-rule-width: 82px;
   --srp-h1-rule-width: 74px;
@@ -1182,6 +1186,85 @@ body {
 }
 .callout[data-callout="figure"] .callout-content :is(p, li) { font-size: 1em; margin: 0.2em 0; }
 .theme-dark .callout[data-callout="figure"] { background: rgba(255, 255, 255, 0.02); }
+
+/* Paper boxes (amsthm style): `> [!box]`, `> [!definition]`, `> [!hypothesis]`, `> [!rq]` (research question) share
+   one frame, the sibling of the figure placeholder (faint wash, square corners, dashed grey rule). The plain box is
+   unnumbered; the other kinds are numbered on their own (Definition 1, Hypothesis 1, Research Question 1; numbers set by SRP Citations as
+   data-srp-number, labels in Style Settings). The title is led by one red square with a short red rule under it.
+   `{#hyp:id}` on the title line lets the text cite the box as @hyp:id (cleveref style). */
+.callout[data-callout="box"] { --srp-env-label: var(--srp-box-label); }
+.callout[data-callout="definition"] { --srp-env-label: var(--srp-definition-label); }
+.callout[data-callout="hypothesis"] { --srp-env-label: var(--srp-hypothesis-label); }
+.callout[data-callout="rq"] { --srp-env-label: var(--srp-rq-label); }
+.callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) {
+  --callout-color: 120, 120, 120;
+  --callout-icon: lucide-square;
+  background: rgba(0, 0, 0, 0.018) !important;
+  border: 1px dashed rgba(0, 0, 0, 0.28) !important;
+  border-radius: 0 !important;
+  box-shadow: none;
+  padding: 0.85rem 1.05rem 0.75rem;
+  margin: 1.1em 0;
+}
+.callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) .callout-title {
+  position: relative;
+  align-items: baseline;
+  background: none;
+  border-bottom: none;
+  margin: 0 0 0.55rem;
+  padding: 0 0 0.45rem;
+  gap: 0;
+}
+.callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) .callout-title::before {
+  content: "\25A0";
+  color: var(--srp-accent-strong);
+  font-size: 0.8em;
+  margin-right: 0.5em;
+}
+.callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) .callout-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 2.4em;
+  height: 1.5px;
+  background: var(--srp-accent-strong);
+}
+.callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) .callout-icon { display: none; }
+.callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) .callout-title-inner {
+  color: var(--text-normal);
+  font-weight: 700;
+  font-size: 1.05em;
+  font-style: italic;
+  letter-spacing: 0.01em;
+}
+.callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) .callout-title-inner[data-srp-number]::before {
+  content: var(--srp-env-label) " " attr(data-srp-number) ".\00a0";
+  font-weight: 700;
+  font-style: normal;
+  color: var(--text-muted);
+}
+/* the plain box is unnumbered, like a starred LaTeX environment: only the title shows */
+.callout[data-callout="box"] .callout-title-inner[data-srp-number]::before { content: none; }
+.callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) .callout-content,
+.callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) .callout-content :is(p, li) {
+  color: var(--text-normal) !important;
+  padding: 0;
+}
+.callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) .callout-content > p { margin: 0 0 0.35em; }
+.callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) .callout-content :is(ul, ol) {
+  margin: 0.2em 0 0;
+  padding-inline-start: 1.15em;
+}
+.callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) .callout-content li { margin: 0.18em 0; padding-left: 0.1em; }
+.callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) .callout-content li::marker { color: var(--srp-accent-strong); }
+.theme-dark .callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) { background: rgba(255, 255, 255, 0.02) !important; border-color: rgba(255, 255, 255, 0.28) !important; }
+@media print {
+  .callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) { break-inside: avoid-page; page-break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) .callout-title::before { color: #cd2623; }
+  .callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) .callout-title::after { background: #cd2623; }
+  .callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) .callout-content li::marker { color: #cd2623; }
+}
 
 /* Inline code emphasis */
 
@@ -2183,6 +2266,9 @@ settings:
       -
         label: IEEE
         value: srp-table-ieee
+      -
+        label: Booktabs
+        value: srp-table-booktabs
   -
     id: srp-print
     title: PDF export
@@ -2218,6 +2304,34 @@ settings:
     title: Figure label
     type: variable-text
     default: Figure
+    quotes: true
+  -
+    id: srp-box-label
+    title: Box label
+    description: Label before the number of a `> [!box]` callout (Box 1, 상자 1).
+    type: variable-text
+    default: Box
+    quotes: true
+  -
+    id: srp-definition-label
+    title: Definition label
+    description: Label before the number of a `> [!definition]` box (Definition 1, 정의 1).
+    type: variable-text
+    default: Definition
+    quotes: true
+  -
+    id: srp-hypothesis-label
+    title: Hypothesis label
+    description: Label before the number of a `> [!hypothesis]` box (Hypothesis 1, 가설 1).
+    type: variable-text
+    default: Hypothesis
+    quotes: true
+  -
+    id: srp-rq-label
+    title: Research question label
+    description: Label before the number of a `> [!rq]` box (Research Question 1, 연구질문 1).
+    type: variable-text
+    default: Research Question
     quotes: true
   -
     id: srp-reference-list
@@ -3094,6 +3208,22 @@ body:is(.theme-light, .theme-dark) .workspace-split:is(.mod-left-split, .mod-rig
 
 :is(body.srp-table-ieee, .theme-light .ieee-table, .theme-dark .ieee-table) :is(table:not(.table-view-table), .table-editor) tbody tr:last-child td {
   border-bottom: 2px solid var(--srp-markdown-table-header-rule);
+}
+
+/* Booktabs tables (LaTeX booktabs): heavy top rule, light rule under the header, no rules between rows, heavy
+   bottom rule, all in the theme's table rule color (red in light mode). Style Settings > Table style > Booktabs, or one note with cssclasses booktabs */
+:is(body.srp-table-booktabs, .theme-light .booktabs, .theme-dark .booktabs) :is(table:not(.table-view-table), .table-editor) th {
+  border-top: 2.4px solid var(--srp-markdown-table-header-rule);
+  border-bottom: 0.8px solid var(--srp-markdown-table-header-rule);
+  padding-top: calc(var(--srp-table-padding-y) + 0.25em);
+  padding-bottom: calc(var(--srp-table-padding-y) + 0.2em);
+}
+:is(body.srp-table-booktabs, .theme-light .booktabs, .theme-dark .booktabs) :is(table:not(.table-view-table), .table-editor) td {
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+}
+:is(body.srp-table-booktabs, .theme-light .booktabs, .theme-dark .booktabs) :is(table:not(.table-view-table), .table-editor) tbody tr:last-child td {
+  border-bottom: 2.4px solid var(--srp-markdown-table-header-rule) !important;
 }
 
 /* PDF export: keep blocks together (Style Settings > PDF export) */
