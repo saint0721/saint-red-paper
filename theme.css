@@ -1241,7 +1241,7 @@ body {
 .callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) .callout-title-inner[data-srp-number]::before {
   content: var(--srp-env-label) " " attr(data-srp-number) ".\00a0";
   font-weight: 700;
-  font-style: normal;
+  font-style: italic;
   color: var(--text-muted);
 }
 /* the plain box is unnumbered, like a starred LaTeX environment: only the title shows */
