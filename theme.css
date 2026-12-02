@@ -3288,6 +3288,17 @@ body:is(.theme-light, .theme-dark) .workspace-split:is(.mod-left-split, .mod-rig
     content: counter(srp-h2) "." counter(srp-h3) " ";
   }
 
+  /* A heading that already starts with its own number ("1. 바탕", "2.1 ...") keeps only that number.
+   * SRP Citations marks such headings; without the plugin they get both numbers, as before. */
+  body.srp-print-numbering .markdown-preview-view :is(h2, h3).srp-numbered-heading::before {
+    content: none;
+  }
+
+  /* The reference list heading stays unnumbered, as in a paper. */
+  body.srp-print-numbering .markdown-preview-view h2:is([data-heading*="References" i], [data-heading*="Bibliography" i], [data-heading*="참고문헌"], [data-heading="출처"])::before {
+    content: none;
+  }
+
   body.srp-print-numbering .markdown-preview-view table:not(.table-view-table) {
     counter-increment: srp-table;
   }

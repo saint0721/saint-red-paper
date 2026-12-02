@@ -23,6 +23,12 @@ function cssLabel(name, fallback) {
   const v = getComputedStyle(document.body).getPropertyValue(name).trim().replace(/^["']|["']$/g, '');
   return v || fallback;
 }
+// Headings written with their own number ("1. 바탕", "2.1 제목", "II. 개요") skip the theme's PDF heading number.
+function markNumberedHeadings(el) {
+  const hs = el.matches && el.matches('h2, h3') ? [el] : Array.from(el.querySelectorAll('h2, h3'));
+  for (const h of hs) if (/^\s*(\d+(\.\d+)*|[IVX]+|[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ]+)\.?\s/.test(h.textContent)) h.classList.add('srp-numbered-heading');
+}
+
 function numberingOn() { return document.body.classList.contains('srp-print-numbering'); }
 function tableLabel() { return cssLabel('--srp-table-label', 'Table'); }
 function figureLabel() { return cssLabel('--srp-figure-label', 'Figure'); }
@@ -254,6 +260,7 @@ module.exports = class SrpCitations extends Plugin {
       step('figure captions', () => this.markFigureCaptions(el, labels));
       step('boxes', () => this.markBoxes(el, ctx, labels));
       step('xrefs', () => this.wrapXrefs(el, labels));
+      step('numbered headings', () => markNumberedHeadings(el));
     });
     this.registerEditorExtension(livePreviewExtension(this));
 

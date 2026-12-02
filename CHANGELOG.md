@@ -5,11 +5,13 @@
 ### Research writing
 - Added paper boxes in the style of LaTeX `amsthm`: `> [!box]`, `> [!definition]`, `> [!hypothesis]`, and `> [!rq]` share one frame (faint wash, square corners, dashed grey rule, italic title led by a red square, red list markers) and are not split across PDF pages. The plain box is unnumbered; the others are numbered per kind, with their labels in Style Settings.
 - Added a Booktabs table style (Tables), also available to one note with `cssclasses: [booktabs]`.
+- PDF heading numbering skips headings that already carry their own number (`1.`, `2.1`, `II.`), so they no longer print twice (`1. 1. Introduction`). The reference list heading (References, Bibliography, 참고문헌, 출처) stays unnumbered.
 
 ### SRP Citations
 - Box numbers in every view, `{#hyp:id}` (or `box:`, `def:`, `rq:`) on the title line, and `@hyp:id` references; a Korean particle glued to a reference stays plain text.
 - Fixed reading view leaving citations, captions, boxes, and references unmarked in a block when the blank-line spacing step failed; each step now runs on its own.
 - Kept a figure caption with the figure above it.
+- Marks headings that already start with a number (`1.`, `2.1`, `II.`) so the theme's PDF numbering leaves them alone.
 
 ## 0.5.0 - 2026-11-26
 
