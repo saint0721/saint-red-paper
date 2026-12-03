@@ -466,8 +466,15 @@ body.srp-reference-list .markdown-source-view.mod-cm6.is-live-preview .cm-line.s
 
 :root:not(#srp-i) body.srp-reference-list .markdown-source-view.mod-cm6.is-live-preview .cm-line.srp-ref-line { padding-inline-start: 2.4em; }
 
-/* hanging indent without text-indent: the opening number (marked by SRP Citations) starts 2.4em to the left */
-body.srp-reference-list :is(.markdown-preview-view, .markdown-source-view.mod-cm6.is-live-preview) .srp-ref-num {
+/* hanging indent without text-indent. Reading view and PDF: the opening number (marked by SRP Citations) starts
+ * 2.4em to the left. Live Preview splits that number around its hidden escapes, so an empty inline box at the start of
+ * the line takes the negative margin instead (list lines are already hung by Obsidian). */
+body.srp-reference-list .markdown-preview-view .srp-ref-num {
+  margin-inline-start: -2.4em;
+}
+
+body.srp-reference-list .markdown-source-view.mod-cm6.is-live-preview .cm-line.srp-ref-line:not(.HyperMD-list-line)::before {
+  content: "";
   margin-inline-start: -2.4em;
 }
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1 - 2026-12-03
+
+- Fixed reference lines in Live Preview: numbers overlapped the text because Live Preview splits the number around its hidden escapes; the hanging indent now comes from an empty box at the start of the line.
+
 ## 1.2.0 - 2026-12-03
 
 - No `!important` and no `:has` left in the theme, which clears the Community directory's lint warnings for both. Overrides of Obsidian's own rules now use a higher-specificity copy of the rule; captions, figure tables, the reference list, blank-line spacing in reading view, and empty lines in Live Preview use classes that SRP Citations 1.2.0 sets.
