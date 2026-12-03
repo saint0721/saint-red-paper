@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 - 2026-12-03
+
+- SRP Citations moved to its own repository, [saint0721/srp-citations](https://github.com/saint0721/srp-citations), for the Obsidian community plugin directory; `plugin/` was removed from this repository.
+- Without SRP Citations, numbered boxes show a small grey hint on screen that their number needs the plugin (Style Settings > Academic > Hide the SRP Citations hint), and the Academic section explains which features need it.
+
 ## 1.0.0 - 2026-12-03
 
 ### Docs

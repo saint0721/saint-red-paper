@@ -169,11 +169,11 @@ Numbers and references need SRP Citations; without it the boxes keep their frame
 
 ### Companion plugin: SRP Citations
 
-An Obsidian theme is CSS only: it can style what Obsidian puts on the page, but it cannot read the note. The features that need to (citations, captions, numbering, cross-references, renumbering) live in the small companion plugin **SRP Citations**, shipped in this repository. Without it, the theme still colors citation numbers in Live Preview and lays out the reference list in reading view.
+An Obsidian theme is CSS only: it can style what Obsidian puts on the page, but it cannot read the note. The features that need to (citations, captions, numbering, cross-references, renumbering) live in the small companion plugin **SRP Citations**. Without it, the theme still colors citation numbers in Live Preview and lays out the reference list in reading view.
 
-1. Download `srp-citations.zip` from the [latest release](https://github.com/saint0721/saint-red-paper/releases/latest).
-2. Unzip it into your vault's `.obsidian/plugins/` folder, so that you have `.obsidian/plugins/srp-citations/manifest.json` and `main.js`.
-3. Open `Settings -> Community plugins`, reload the list if needed, and turn on `SRP Citations`.
+Install it from `Settings -> Community plugins -> Browse` by searching for **SRP Citations**. Until it appears there, download `main.js`, `manifest.json`, and `styles.css` from its [latest release](https://github.com/saint0721/srp-citations/releases/latest) into `.obsidian/plugins/srp-citations/` and enable it in `Settings -> Community plugins`.
+
+Without the plugin, numbered boxes show a small grey note on screen saying their number needs it; `Style Settings -> Academic -> Hide the SRP Citations hint` turns that off.
 
 | Feature | Theme only | With SRP Citations |
 | --- | --- | --- |
@@ -187,7 +187,7 @@ An Obsidian theme is CSS only: it can style what Obsidian puts on the page, but 
 | Command `Renumber citations by first appearance` | No | Renumbers `[n]` in the text by first appearance and reorders the reference list to match; uncited entries move to the end |
 | Estimated PDF page count in the status bar | No | Yes; references are excluded, and the PDF export scale is taken into account |
 
-The plugin source is in [`plugin/srp-citations`](plugin/srp-citations).
+The plugin lives in its own repository: [saint0721/srp-citations](https://github.com/saint0721/srp-citations).
 
 ## Also in the theme
 
@@ -228,7 +228,6 @@ The theme hides the `<hr>` text and renders that row as a red horizontal divider
 
 - `theme.css`, `manifest.json`: the theme as Obsidian loads it
 - `src/`, `build.sh`: the CSS modules `theme.css` is built from
-- `plugin/srp-citations/`: the companion plugin (also attached to each release as `srp-citations.zip`)
 - `assets/`: README and Community directory images
 - `CHANGELOG.md`: release notes
 

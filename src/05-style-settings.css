@@ -164,9 +164,21 @@ settings:
     level: 1
     collapsed: true
   -
+    id: srp-companion-info
+    title: Companion plugin
+    description: "Captions, table and figure numbers, box numbers, @tab: / @fig: / @hyp: references, citation jump and preview, and the date under the PDF title need the SRP Citations plugin (Settings → Community plugins → Browse → SRP Citations). A theme can only style the page; it cannot read the note."
+    type: info-text
+    markdown: false
+  -
+    id: srp-hide-plugin-hint
+    title: Hide the SRP Citations hint
+    description: Without SRP Citations, numbered boxes show a small grey note on screen saying their number needs the plugin. Turn this on to hide it.
+    type: class-toggle
+    default: false
+  -
     id: srp-print-numbering
     title: Number headings, tables, and figures in PDF
-    description: PDF export only. H2 becomes 1., 2., H3 becomes 1.1, tables get a label above and images a label below. Leave off for notes whose headings are already numbered by hand. Not shown on screen, because Obsidian renders long notes in pieces and on-screen counters would restart.
+    description: PDF export only. H2 becomes 1., 2., H3 becomes 1.1, captioned tables get a label above and images a label below. Leave off for notes whose headings are already numbered by hand. Not shown on screen, because Obsidian renders long notes in pieces and on-screen counters would restart.
     type: class-toggle
     default: false
   -

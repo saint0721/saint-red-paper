@@ -517,3 +517,18 @@ body.srp-reference-list .markdown-source-view.mod-cm6.is-live-preview .cm-line.s
 :is(.theme-light, .theme-dark) .markdown-source-view.mod-cm6.is-live-preview .cm-content > .cm-line.HyperMD-list-line:not(.srp-ref-line) {
   margin-inline-start: 1.62em !important;
 }
+
+/* Without SRP Citations (it sets body.srp-citations-on), numbered boxes say on screen that their number needs the plugin.
+ * Screen only; Style Settings > Academic > Hide the SRP Citations hint turns it off. */
+@media screen {
+  body:not(.srp-citations-on):not(.srp-hide-plugin-hint) .callout:is([data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) .callout-title-inner::after {
+    content: "· number needs the SRP Citations plugin";
+    margin-left: 0.8em;
+    font-size: 0.72em;
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    color: var(--text-faint);
+    white-space: nowrap;
+  }
+}
