@@ -222,7 +222,7 @@ The theme hides the `<hr>` text and renders that row as a red horizontal divider
 
 ## For contributors
 
-`theme.css` is built from the readable modules in `src/` (`01-base.css` … `10-academic.css`) and minified by `tools/minify.py` (comments and extra whitespace go; the Style Settings block stays). Edit the modules, run `./build.sh`, and commit both; `./build.sh --check` fails when `theme.css` is out of date. Before a release, check reading view, Live Preview, dark mode, and a PDF export.
+`theme.css` is built from the readable modules in `src/` (`01-base.css` … `10-academic.css`) and minified by `tools/minify.py` (comments and extra whitespace go; the Style Settings block stays). Edit the modules, run `./build.sh`, and commit both; `./build.sh --check` fails when `theme.css` is out of date. Before a release, run `node tools/visual-check.js` with Obsidian open: it lays out the notes in `tests/visual/` with the latest release and with your working copy, in reading view, Live Preview, and PDF, and lists every difference.
 
 ## Included files
 
