@@ -145,6 +145,27 @@ function xrefText(id, labels) {
 // Reading view spaces every block the same. Record how many blank lines the source has above each block
 // (data-srp-gap), so the theme can keep the spacing typed in the source: no blank line = tight, one = one line.
 let gapCache = { text: null, lines: [] };
+// Reading view: with strict line breaks a run of reference lines (`\[1\] …` one per line) renders as one paragraph.
+// Split it into one paragraph per entry so each starts on its own line with the hanging indent.
+function splitReferenceLines(el, ctx, labels) {
+  const info = ctx.getSectionInfo ? ctx.getSectionInfo(el) : null;
+  if (!info || !labels.refLines.has(info.lineStart)) return;
+  for (const p of el.querySelectorAll('p')) {
+    if (p.closest('li, td, blockquote') || !p.textContent.includes('\n')) continue;
+    const parts = [document.createElement('p')];
+    for (const node of [...p.childNodes]) {
+      if (node.nodeType !== Node.TEXT_NODE || !node.textContent.includes('\n')) { parts[parts.length - 1].appendChild(node); continue; }
+      node.textContent.split('\n').forEach((t, k) => {
+        if (k > 0) parts.push(document.createElement('p'));
+        if (t) parts[parts.length - 1].appendChild(document.createTextNode(t));
+      });
+    }
+    for (const q of parts) { while (q.lastChild && q.lastChild.nodeName === 'BR') q.lastChild.remove(); q.className = 'srp-ref-entry'; }
+    p.replaceWith(...parts.filter((q) => q.textContent.trim()));
+  }
+  if (!el.querySelector('p.srp-ref-entry')) for (const p of el.querySelectorAll(':scope > p')) p.classList.add('srp-ref-entry');
+}
+
 function markSourceGap(el, ctx) {
   const info = ctx.getSectionInfo ? ctx.getSectionInfo(el) : null;
   if (!info || info.lineStart === 0) return;
@@ -255,6 +276,7 @@ module.exports = class SrpCitations extends Plugin {
       const file = this.app.vault.getAbstractFileByPath(ctx.sourcePath);
       let labels = { tables: [], figures: [], boxes: [], ids: new Map(), refLines: new Set() };
       if (file && file.extension === 'md') { try { labels = await this.labels(file); } catch (e) { console.error('srp-citations: labels', e); } }
+      step('reference lines', () => splitReferenceLines(el, ctx, labels));
       step('citations', () => this.wrapCitations(el));
       step('table captions', () => this.markTableCaptions(el, ctx, labels));
       step('figure captions', () => this.markFigureCaptions(el, labels));

@@ -3363,6 +3363,16 @@ body.srp-reference-list .markdown-preview-view div:has(> :is(h2, h3):is([data-he
   content: "";
 }
 
+/* Reference lines written one per line (`\[1\] …`, no bullets): the srp-citations plugin splits them into
+   one paragraph per entry in reading view, since strict line breaks would join them. */
+body.srp-reference-list .markdown-preview-view p.srp-ref-entry {
+  padding-left: 2.4em;
+  text-indent: -2.4em;
+  font-size: 0.94em;
+  line-height: 1.6;
+  margin: 0 0 0.3em;
+}
+
 /* Academic: Korean line breaking (Style Settings > Academic) */
 
 body.srp-korean-wrap :is(.markdown-preview-view, .markdown-rendered, .markdown-source-view.mod-cm6 .cm-content) {
