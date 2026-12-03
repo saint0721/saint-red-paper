@@ -224,7 +224,7 @@ settings:
   -
     id: srp-reference-list
     title: Reference list layout
-    description: Lists under a References, Bibliography, 참고문헌, or 출처 heading drop bullets and use a hanging indent.
+    description: With SRP Citations, reference lists under a References, Bibliography, 참고문헌, or 출처 heading drop bullets and use a hanging indent.
     type: class-toggle
     default: true
   -

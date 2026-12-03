@@ -87,21 +87,21 @@
   line-height: 0.8;
 }
 
+/* divider row: `<hr>` in the first cell of an empty row draws one rule across the whole row */
 :is(.theme-light, .theme-dark) :is(.markdown-rendered, .markdown-preview-view)
-  :where(table:not(.table-view-table), .table-editor) tbody tr:has(:is(hr, .srp-table-divider)) td {
-  background:
-    linear-gradient(
-      to bottom,
-      transparent calc(50% - 1px),
-      color-mix(in srgb, var(--srp-markdown-table-header-rule) 78%, transparent) calc(50% - 1px),
-      color-mix(in srgb, var(--srp-markdown-table-header-rule) 78%, transparent) calc(50% + 1px),
-      transparent calc(50% + 1px)
-    );
+  :where(table:not(.table-view-table), .table-editor) tbody tr {
+  position: relative;
 }
 
 :is(.theme-light, .theme-dark) :is(.markdown-rendered, .markdown-preview-view)
   :where(table:not(.table-view-table), .table-editor) :is(hr, .srp-table-divider) {
-  display: none;
+  position: absolute;
+  inset-inline: 0;
+  top: calc(50% - 1px);
+  height: 2px;
+  margin: 0;
+  border: 0;
+  background: color-mix(in srgb, var(--srp-markdown-table-header-rule) 78%, transparent);
 }
 
 :is(.theme-light, .theme-dark) :is(.markdown-rendered, .markdown-preview-view)

@@ -6,6 +6,8 @@
 
 body.theme-light {
   --srp-sidebar-bg: transparent;
+  --fe-icon-file: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23312c2a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3C/svg%3E");
+  --fe-icon-folder: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23746864' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z'/%3E%3C/svg%3E");
   --fe-card-bg: #ffffff;
   --fe-card-edge: rgba(42, 36, 34, 0.08);
   --fe-card-shadow: 0 1px 1px rgba(42, 36, 34, 0.04), 0 1px 3px rgba(42, 36, 34, 0.05);
@@ -18,6 +20,8 @@ body.theme-light {
 
 body.theme-dark {
   --srp-sidebar-bg: var(--gh-sidebar-bg);
+  --fe-icon-file: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f0e8e5' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3C/svg%3E");
+  --fe-icon-folder: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b7a9a5' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z'/%3E%3C/svg%3E");
   --fe-card-bg: #1b1618;
   --fe-card-edge: rgba(240, 232, 229, 0.07);
   --fe-card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03), 0 1px 3px rgba(0, 0, 0, 0.45);
@@ -159,8 +163,6 @@ body {
 .nav-files-container {
   --fe-step: 22px;
   --fe-shift: 0px;
-  --fe-icon-folder: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z'/%3E%3C/svg%3E");
-  --fe-icon-file: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3C/svg%3E");
 }
 
 .nav-files-container :is(.nav-folder, .nav-file) {
@@ -217,7 +219,7 @@ body {
   background: var(--gh-sidebar-active-custom, var(--fe-row-active));
 }
 
-/* file and folder icons, drawn as masks in the text color */
+/* file and folder icons: line drawings in the sidebar ink (files) and grey (folders) of each mode */
 .nav-files-container .tree-item-self::after {
   content: "";
   order: -1;
@@ -225,10 +227,8 @@ body {
   width: 16px;
   height: 16px;
   margin-inline-end: 8px;
-  background-color: currentColor;
+  background: var(--fe-icon-file) center / contain no-repeat;
   opacity: 0.72;
-  -webkit-mask: var(--fe-icon-file) center / contain no-repeat;
-  mask: var(--fe-icon-file) center / contain no-repeat;
 }
 
 .nav-files-container .nav-file-title::after {
@@ -236,9 +236,7 @@ body {
 }
 
 .nav-files-container .nav-folder-title::after {
-  -webkit-mask-image: var(--fe-icon-folder);
-  mask-image: var(--fe-icon-folder);
-  background-color: var(--gh-sidebar-muted);
+  background-image: var(--fe-icon-folder);
   opacity: 0.85;
 }
 
@@ -277,23 +275,18 @@ body {
 }
 
 .nav-files-container .tree-item-self:is(.is-active, .is-selected) .tree-item-inner {
-  text-decoration: underline 1.5px var(--srp-side-accent);
-  text-underline-offset: 4px;
-  /* the core explorer clips the name box; give the underline room without changing row height */
-  padding-block-end: 6px;
-  margin-block-end: -6px;
+  /* a red rule under the name, drawn as a border; the core explorer clips the name box, so the extra
+     bottom padding gives the rule room without changing the row height */
+  border-bottom: 1.5px solid var(--srp-side-accent);
+  padding-block-end: 2px;
+  margin-block-end: -3.5px;
 }
 
 .nav-files-container .nav-folder.mod-root > .tree-item-children > .nav-folder:not(:first-child) {
   margin-top: 6px;
 }
 
-/* the path from the root to the open file: darker icons and guide */
-.nav-files-container :is(.nav-file-title.is-active, .nav-folder:has(.nav-file-title.is-active) > .nav-folder-title)::after {
-  background-color: var(--gh-sidebar-text);
+/* the open file's icon in full ink */
+.nav-files-container .nav-file-title.is-active::after {
   opacity: 1;
-}
-
-.nav-files-container .nav-folder:has(.nav-file-title.is-active) > .tree-item-children {
-  border-left-color: var(--fe-thread);
 }

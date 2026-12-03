@@ -72,20 +72,15 @@
   padding-top: calc(var(--srp-table-padding-y) + 0.25em);
   padding-bottom: calc(var(--srp-table-padding-y) + 0.2em);
 }
-:is(body.srp-table-booktabs, .theme-light .booktabs, .theme-dark .booktabs) :is(table:not(.table-view-table), .table-editor) td {
-  border-top: 0 !important;
-  border-bottom: 0 !important;
-}
-:is(body.srp-table-booktabs, .theme-light .booktabs, .theme-dark .booktabs) :is(table:not(.table-view-table), .table-editor) tbody tr:last-child td {
-  border-bottom: 2.4px solid var(--srp-markdown-table-header-rule) !important;
-}
+:root:not(#srp-i) :is(body.srp-table-booktabs, .theme-light .booktabs, .theme-dark .booktabs) :is(table:not(.table-view-table), .table-editor) td { border-top: 0; border-bottom: 0; }
+:root:not(#srp-i) :is(body.srp-table-booktabs, .theme-light .booktabs, .theme-dark .booktabs) :is(table:not(.table-view-table), .table-editor) tbody tr:last-child td { border-bottom: 2.4px solid var(--srp-markdown-table-header-rule); }
 
 /* PDF export: keep blocks together (Style Settings > PDF export) */
 
 @media print {
   body.srp-print-keep-together .markdown-preview-view :is(h1, h2, h3, h4, h5, h6) {
-    break-after: avoid-page;
-    break-inside: avoid;
+    page-break-after: avoid;
+    page-break-inside: avoid;
   }
 
   body.srp-print-keep-together .markdown-preview-view p {
@@ -95,7 +90,7 @@
 
   body.srp-print-keep-together .markdown-preview-view .table-wrapper,
   body.srp-print-keep-together .markdown-preview-view :is(img, figure, .callout, blockquote, pre, .math-block, .mermaid) {
-    break-inside: avoid-page;
+    page-break-inside: avoid;
   }
 
   body.srp-print-keep-together .markdown-preview-view thead {

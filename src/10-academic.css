@@ -5,16 +5,17 @@
     counter-reset: srp-h2 srp-h3 srp-table srp-figure;
   }
 
-  body.srp-print-numbering .markdown-preview-view div:has(> h2) {
+  /* the heading itself counts; counter-set (not -reset) changes the note-wide counter, so no wrapper is needed */
+  body.srp-print-numbering .markdown-preview-view h2 {
     counter-increment: srp-h2;
-    counter-reset: srp-h3;
+    counter-set: srp-h3 0;
   }
 
   body.srp-print-numbering .markdown-preview-view h2::before {
     content: counter(srp-h2) ". ";
   }
 
-  body.srp-print-numbering .markdown-preview-view div:has(> h3) {
+  body.srp-print-numbering .markdown-preview-view h3 {
     counter-increment: srp-h3;
   }
 
@@ -58,29 +59,24 @@
 
 /* Academic: reference list layout (Style Settings > Academic) */
 
-body.srp-reference-list .markdown-preview-view div:has(> :is(h2, h3):is([data-heading*="References" i], [data-heading*="Bibliography" i], [data-heading*="참고문헌"], [data-heading="출처"])) + div:has(> ul) ul,
-body.srp-reference-list .markdown-preview-view div:has(> :is(h2, h3):is([data-heading*="References" i], [data-heading*="Bibliography" i], [data-heading*="참고문헌"], [data-heading="출처"])) + div:has(> p) + div:has(> ul) ul {
+body.srp-reference-list .markdown-preview-view .srp-ref-list {
   list-style: none;
   padding-left: 0;
   margin-left: 0;
 }
 
-body.srp-reference-list .markdown-preview-view div:has(> :is(h2, h3):is([data-heading*="References" i], [data-heading*="Bibliography" i], [data-heading*="참고문헌"], [data-heading="출처"])) + div:has(> ul) li,
-body.srp-reference-list .markdown-preview-view div:has(> :is(h2, h3):is([data-heading*="References" i], [data-heading*="Bibliography" i], [data-heading*="참고문헌"], [data-heading="출처"])) + div:has(> p) + div:has(> ul) li {
+body.srp-reference-list .markdown-preview-view .srp-ref-list > li {
   padding-left: 2.4em;
-  text-indent: -2.4em;
   font-size: 0.94em;
   line-height: 1.6;
   margin-bottom: 0.3em;
 }
 
-body.srp-reference-list .markdown-preview-view div:has(> :is(h2, h3):is([data-heading*="References" i], [data-heading*="Bibliography" i], [data-heading*="참고문헌"], [data-heading="출처"])) + div:has(> ul) li > .list-bullet,
-body.srp-reference-list .markdown-preview-view div:has(> :is(h2, h3):is([data-heading*="References" i], [data-heading*="Bibliography" i], [data-heading*="참고문헌"], [data-heading="출처"])) + div:has(> p) + div:has(> ul) li > .list-bullet {
+body.srp-reference-list .markdown-preview-view .srp-ref-list > li > .list-bullet {
   display: none;
 }
 
-body.srp-reference-list .markdown-preview-view div:has(> :is(h2, h3):is([data-heading*="References" i], [data-heading*="Bibliography" i], [data-heading*="참고문헌"], [data-heading="출처"])) + div:has(> ul) li::marker,
-body.srp-reference-list .markdown-preview-view div:has(> :is(h2, h3):is([data-heading*="References" i], [data-heading*="Bibliography" i], [data-heading*="참고문헌"], [data-heading="출처"])) + div:has(> p) + div:has(> ul) li::marker {
+body.srp-reference-list .markdown-preview-view .srp-ref-list > li::marker {
   content: "";
 }
 
@@ -88,7 +84,6 @@ body.srp-reference-list .markdown-preview-view div:has(> :is(h2, h3):is([data-he
    one paragraph per entry in reading view, since strict line breaks would join them. */
 body.srp-reference-list .markdown-preview-view p.srp-ref-entry {
   padding-left: 2.4em;
-  text-indent: -2.4em;
   font-size: 0.94em;
   line-height: 1.6;
   margin: 0 0 0.3em;
@@ -111,7 +106,6 @@ body.srp-korean-wrap :is(.markdown-preview-view, .markdown-rendered, .markdown-s
 body.srp-justify :is(.markdown-preview-view, .markdown-rendered) :is(p, li),
 body.srp-justify .markdown-source-view.mod-cm6.is-live-preview .cm-content > .cm-line:not(.HyperMD-header):not(.HyperMD-codeblock):not(.HyperMD-table-row) {
   text-align: justify;
-  text-justify: inter-character;
 }
 
 body.srp-justify :is(.markdown-preview-view, .markdown-rendered) :is(td, th) :is(p, li),
@@ -223,14 +217,11 @@ body.srp-paper-abstract .callout:is([data-callout="abstract"], [data-callout="su
     display: none;
   }
 
-  body.srp-print-paper-title :is(.metadata-container, .frontmatter-container, .mod-frontmatter, pre.frontmatter) {
-    display: none !important;
-  }
+  :root:not(#srp-i) body.srp-print-paper-title :is(.metadata-container, .frontmatter-container, .mod-frontmatter, pre.frontmatter) { display: none; }
 
   /* the note's date (properties: updated, date, or created; set by SRP Citations) under the title */
   body.srp-print-paper-title .markdown-preview-view h1[data-srp-date]::after {
     content: attr(data-srp-date);
-    display: block !important;
     position: static;
     width: auto;
     height: auto;
@@ -242,6 +233,8 @@ body.srp-paper-abstract .callout:is([data-callout="abstract"], [data-callout="su
     letter-spacing: 0.04em;
     color: var(--text-muted);
   }
+
+  :root:not(#srp-i) body.srp-print-paper-title .markdown-preview-view h1[data-srp-date]::after { display: block; }
 }
 
 /* Academic: captions (the srp-citations plugin marks them; the theme styles them) */
@@ -281,18 +274,14 @@ body :is(.markdown-preview-view, .markdown-rendered) p.srp-table-caption.srp-tab
     content: var(--srp-table-label) " " counter(srp-table) ". ";
   }
 
-  .markdown-preview-view div:has(> p.srp-table-caption) {
-    break-after: avoid-page;
+  .markdown-preview-view .srp-caption-block {
+    page-break-after: avoid;
   }
 
-  body.srp-print-plain-links .markdown-preview-view a.internal-link {
-    color: inherit !important;
-    text-decoration: none !important;
-    box-shadow: none !important;
-  }
+  :root:not(#srp-i) body.srp-print-plain-links .markdown-preview-view a.internal-link { color: inherit; text-decoration: none; box-shadow: none; }
 
   body.srp-print-hr-page-break .markdown-preview-view > hr {
-    break-after: page;
+    page-break-after: always;
     visibility: hidden;
     height: 0;
     margin: 0;
@@ -320,24 +309,13 @@ body :is(.markdown-preview-view, .markdown-rendered) p.srp-table-caption.srp-tab
 
 /* Figures laid out with a table (`| ![[img]] |` + `| :---: |`): centered, no table rules,
    caption `그림: …` above or below in the same style as a table caption (data from SRP Citations) */
-:is(.markdown-preview-view, .markdown-rendered, .markdown-source-view.mod-cm6 .cm-table-widget) table:has(.internal-embed.image-embed) {
-  margin-left: auto !important;
-  margin-right: auto !important;
-  width: auto !important;
-  border: none !important;
-  box-shadow: none !important;
-  background: none !important;
-}
-:is(.markdown-preview-view, .markdown-rendered, .markdown-source-view.mod-cm6 .cm-table-widget) table:has(.internal-embed.image-embed) :is(thead, tbody, tr, th, td) {
-  border: none !important;
-  background: none !important;
-  box-shadow: none !important;
-  text-align: center !important;
-}
-:is(.markdown-preview-view, .markdown-rendered, .markdown-source-view.mod-cm6 .cm-table-widget) table:has(.internal-embed.image-embed) :is(th, td) {
-  padding: 0.2em 0.4em !important;
+:root:not(#srp-i) :is(.markdown-preview-view table.srp-figure-table, .markdown-rendered table.srp-figure-table, .markdown-source-view.mod-cm6 .cm-table-widget.srp-figure-widget table) { margin-left: auto; margin-right: auto; width: auto; border: none; box-shadow: none; background: none; }
+:root:not(#srp-i) :is(.markdown-preview-view table.srp-figure-table, .markdown-rendered table.srp-figure-table, .markdown-source-view.mod-cm6 .cm-table-widget.srp-figure-widget table) :is(thead, tbody, tr, th, td) { border: none; background: none; box-shadow: none; text-align: center; }
+:is(.markdown-preview-view table.srp-figure-table, .markdown-rendered table.srp-figure-table, .markdown-source-view.mod-cm6 .cm-table-widget.srp-figure-widget table) :is(th, td) {
   font-weight: inherit;
 }
+
+:root:not(#srp-i) :is(.markdown-preview-view table.srp-figure-table, .markdown-rendered table.srp-figure-table, .markdown-source-view.mod-cm6 .cm-table-widget.srp-figure-widget table) :is(th, td) { padding: 0.2em 0.4em; }
 body :is(.markdown-preview-view, .markdown-rendered) p.srp-figure-caption.srp-figure-caption {
   text-align: center;
   font-size: 0.88em;
@@ -346,11 +324,11 @@ body :is(.markdown-preview-view, .markdown-rendered) p.srp-figure-caption.srp-fi
   margin: 1.2em 0 0.3em;
 }
 body :is(.markdown-preview-view, .markdown-rendered) p.srp-figure-caption.is-below { margin: 0.3em 0 1.2em; }
-:is(.markdown-preview-view, .markdown-rendered) div:has(> p.srp-figure-caption.is-above) { margin-bottom: 0 !important; padding-bottom: 0 !important; }
-:is(.markdown-preview-view, .markdown-rendered) div:has(> p.srp-figure-caption.is-above) + div { margin-top: 0 !important; padding-top: 0 !important; }
-:is(.markdown-preview-view, .markdown-rendered) div:has(> p.srp-figure-caption.is-above) + div table { margin-top: 0 !important; }
-:is(.markdown-preview-view, .markdown-rendered) div:has(table) + div:has(> p.srp-figure-caption.is-below) { margin-top: 0 !important; padding-top: 0 !important; }
-:is(.markdown-preview-view, .markdown-rendered) div:has(+ div > p.srp-figure-caption.is-below) table { margin-bottom: 0 !important; }
+:root:not(#srp-i) :is(.markdown-preview-view, .markdown-rendered) .srp-figcap-block.is-above { margin-bottom: 0; padding-bottom: 0; }
+:root:not(#srp-i) :is(.markdown-preview-view, .markdown-rendered) .srp-figcap-block.is-above + div { margin-top: 0; padding-top: 0; }
+:root:not(#srp-i) :is(.markdown-preview-view, .markdown-rendered) :is(.srp-figcap-block.is-above + div table, p.srp-figcap-block.is-above + table) { margin-top: 0; }
+:root:not(#srp-i) :is(.markdown-preview-view, .markdown-rendered) .srp-figcap-block.is-below { margin-top: 0; padding-top: 0; }
+:root:not(#srp-i) :is(.markdown-preview-view, .markdown-rendered) table.srp-figure-table.srp-cap-below { margin-bottom: 0; }
 @media screen {
   body.srp-print-numbering :is(.markdown-preview-view, .markdown-rendered) p.srp-figure-caption[data-srp-number]::before {
     content: var(--srp-figure-label) " " attr(data-srp-number) ". ";
@@ -368,7 +346,7 @@ body :is(.markdown-preview-view, .markdown-rendered) p.srp-figure-caption.is-bel
 :is(.markdown-preview-view, .markdown-rendered) .markdown-preview-section > div[data-srp-gap] > :is(p, ul, ol, blockquote, table, pre, .callout, .table-wrapper):first-child {
   margin-top: 0;
 }
-:is(.markdown-preview-view, .markdown-rendered) .markdown-preview-section > div:has(+ div[data-srp-gap]) > :is(p, ul, ol, blockquote, table, pre, .callout, .table-wrapper):last-child {
+:is(.markdown-preview-view, .markdown-rendered) .markdown-preview-section > div.srp-before-gap > :is(p, ul, ol, blockquote, table, pre, .callout, .table-wrapper):last-child {
   margin-bottom: 0;
 }
 :is(.markdown-preview-view, .markdown-rendered) .markdown-preview-section > div[data-srp-gap="1"] { padding-top: 2em; }
@@ -376,43 +354,27 @@ body :is(.markdown-preview-view, .markdown-rendered) p.srp-figure-caption.is-bel
 :is(.markdown-preview-view, .markdown-rendered) .markdown-preview-section > div[data-srp-gap="3"] { padding-top: 6em; }
 
 /* reading view and PDF: the table right after a caption starts directly under it */
-:is(.markdown-preview-view, .markdown-rendered) div:has(> p.srp-table-caption) + div :is(table, .table-wrapper, .srp-table-wrap):first-child,
-:is(.markdown-preview-view, .markdown-rendered) div:has(> p.srp-table-caption) + div > table {
-  margin-top: 0 !important;
-}
-:is(.markdown-preview-view, .markdown-rendered) div:has(> p.srp-table-caption) {
-  margin-bottom: 0 !important;
-  padding-bottom: 0 !important;
-}
-:is(.markdown-preview-view, .markdown-rendered) div:has(> p.srp-table-caption) + div {
-  margin-top: 0 !important;
-  padding-top: 0 !important;
-}
+:root:not(#srp-i) :is(.markdown-preview-view, .markdown-rendered) .srp-caption-block + div :is(table, .table-wrapper, .srp-table-wrap):first-child,
+:root:not(#srp-i) :is(.markdown-preview-view, .markdown-rendered) :is(.srp-caption-block + div > table, p.srp-caption-block + table) { margin-top: 0; }
+:root:not(#srp-i) :is(.markdown-preview-view, .markdown-rendered) .srp-caption-block { margin-bottom: 0; padding-bottom: 0; }
+:root:not(#srp-i) :is(.markdown-preview-view, .markdown-rendered) .srp-caption-block + div { margin-top: 0; padding-top: 0; }
 
 /* Live Preview: captions stay centered even with justified text, and the table touches its caption */
-.markdown-source-view.mod-cm6 .cm-line.srp-table-caption-line { text-align: center !important; }
+:root:not(#srp-i) .markdown-source-view.mod-cm6 .cm-line.srp-table-caption-line { text-align: center; }
 /* the widget has 16px padding and the wrapper ~1em margin; drop both on the side that touches the caption */
-:is(.cm-line.srp-table-caption-line + .cm-line.srp-caption-gap, .cm-line.srp-table-caption-line) + .cm-table-widget {
-  padding-top: 0.15em !important;
-}
-:is(.cm-line.srp-table-caption-line + .cm-line.srp-caption-gap, .cm-line.srp-table-caption-line) + .cm-table-widget > .table-wrapper {
-  margin-top: 0 !important;
-}
-.cm-table-widget:is(:has(+ .cm-line.srp-caption-gap + .cm-line.srp-figure-caption-line), :has(+ .cm-line.srp-figure-caption-line)) {
-  padding-bottom: 0.15em !important;
-}
-.cm-table-widget:is(:has(+ .cm-line.srp-caption-gap + .cm-line.srp-figure-caption-line), :has(+ .cm-line.srp-figure-caption-line)) > .table-wrapper {
-  margin-bottom: 0 !important;
-}
+:root:not(#srp-i) :is(.cm-line.srp-table-caption-line + .cm-line.srp-caption-gap, .cm-line.srp-table-caption-line) + .cm-table-widget { padding-top: 0.15em; }
+:root:not(#srp-i) :is(.cm-line.srp-table-caption-line + .cm-line.srp-caption-gap, .cm-line.srp-table-caption-line) + .cm-table-widget > .table-wrapper { margin-top: 0; }
+:root:not(#srp-i) .cm-table-widget.srp-cap-below { padding-bottom: 0.15em; }
+:root:not(#srp-i) .cm-table-widget.srp-cap-below > .table-wrapper { margin-bottom: 0; }
 
 /* the blank line between a caption and its table, collapsed in Live Preview (it shows again when the cursor is on it) */
 .markdown-source-view.mod-cm6 .cm-line.srp-caption-gap {
   font-size: 0;
   line-height: 0;
   height: 0.3em;
-  padding-top: 0 !important;
-  padding-bottom: 0 !important;
 }
+
+:root:not(#srp-i) .markdown-source-view.mod-cm6 .cm-line.srp-caption-gap { padding-top: 0; padding-bottom: 0; }
 
 .srp-caption-label {
   font-weight: 700;
@@ -476,7 +438,7 @@ body :is(.markdown-preview-view, .markdown-rendered) p.srp-figure-caption.is-bel
 
 /* An empty line stands in for paragraph spacing, so keep it about one paragraph margin tall,
  * as in reading view, instead of a full text line. */
-:is(.theme-light, .theme-dark) .markdown-source-view.mod-cm6.is-live-preview .cm-content > .cm-line:not(.cm-active):has(> br:only-child) {
+:is(.theme-light, .theme-dark) .markdown-source-view.mod-cm6.is-live-preview .cm-content > .cm-line.srp-blank-line:not(.cm-active) {
   line-height: 0.9em;
 }
 
@@ -497,11 +459,16 @@ body :is(.markdown-preview-view, .markdown-rendered) p.srp-figure-caption.is-bel
 }
 
 body.srp-reference-list .markdown-source-view.mod-cm6.is-live-preview .cm-line.srp-ref-line {
-  padding-inline-start: 2.4em !important;
-  text-indent: -2.4em !important;
   font-size: 0.94em;
   line-height: 1.6;
   padding-bottom: 0.3em;
+}
+
+:root:not(#srp-i) body.srp-reference-list .markdown-source-view.mod-cm6.is-live-preview .cm-line.srp-ref-line { padding-inline-start: 2.4em; }
+
+/* hanging indent without text-indent: the opening number (marked by SRP Citations) starts 2.4em to the left */
+body.srp-reference-list :is(.markdown-preview-view, .markdown-source-view.mod-cm6.is-live-preview) .srp-ref-num {
+  margin-inline-start: -2.4em;
 }
 
 body.srp-reference-list .markdown-source-view.mod-cm6.is-live-preview .cm-line.srp-ref-line:not(.cm-active) .cm-formatting-list {
@@ -514,8 +481,12 @@ body.srp-reference-list .markdown-source-view.mod-cm6.is-live-preview .cm-line.s
 }
 
 /* Reading view indents lists by the li margin; give Live Preview list lines the same offset. */
+/* Obsidian zeroes every editor line's margin with !important, so the line is shifted and narrowed instead,
+ * which places it exactly where a 1.62em margin would */
 :is(.theme-light, .theme-dark) .markdown-source-view.mod-cm6.is-live-preview .cm-content > .cm-line.HyperMD-list-line:not(.srp-ref-line) {
-  margin-inline-start: 1.62em !important;
+  position: relative;
+  inset-inline-start: 1.62em;
+  width: calc(100% - 1.62em);
 }
 
 /* Without SRP Citations (it sets body.srp-citations-on), numbered boxes say on screen that their number needs the plugin.

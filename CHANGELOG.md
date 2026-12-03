@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.0 - 2026-12-03
+
+- No `!important` and no `:has` left in the theme, which clears the Community directory's lint warnings for both. Overrides of Obsidian's own rules now use a higher-specificity copy of the rule; captions, figure tables, the reference list, blank-line spacing in reading view, and empty lines in Live Preview use classes that SRP Citations 1.2.0 sets.
+- The reference list layout (no bullets, hanging indent) now needs SRP Citations; the hanging indent is drawn with a negative margin on the opening number instead of `text-indent`.
+- PDF page-break rules use `page-break-*`; explorer icons are colored SVGs instead of masks; the open file's red rule is a border; the unsupported `text-justify` is gone.
+- The file explorer no longer darkens the folders on the path to the open file (it needed `:has`); the open file's icon stays dark.
+- Table divider rows draw one rule across the row in reading view and PDF; in Live Preview the rule spans the first cell.
+- A figure table with its caption below now sits directly on the caption, as intended.
+
 ## 1.1.0 - 2026-12-03
 
 - Redesigned the sidebars: both stay on the paper with no cards, gradients, or shadows, and every list (files, search, tags, outline, bookmarks, backlinks) shares the file explorer's plain rows, soft hover tint, and red underline for the open item. The right sidebar's outline, backlink, tag, and graph panes lose their rounded gradient cards. Light and dark now share one set of rules.

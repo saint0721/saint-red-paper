@@ -89,7 +89,7 @@ Turn the paper options on in `Settings -> Style Settings -> Saint Red Paper`. Al
 | Academic | Smaller table text | Table text one step smaller than body text | Off |
 | Academic | Paper-style footnotes | Small superscript marks; the footnote list sits under a short rule in smaller text | Off |
 | Academic | Paper-style abstract callout | `> [!abstract]` becomes an indented block with a centered Abstract heading | Off |
-| Academic | Reference list layout | A list right after a heading named References, Bibliography, 참고문헌, or 출처 drops its bullets and uses a hanging indent | On |
+| Academic | Reference list layout | With SRP Citations, the reference list under a heading named References, Bibliography, 참고문헌, or 출처 drops its bullets and uses a hanging indent | On |
 | Academic | Number headings, tables, and figures in PDF | H2 becomes `1.`, H3 `1.1`; captioned tables get `Table n` and images `Figure n` | Off |
 | Academic | Table label / Figure label | Words used in those labels, for example `Tab.` and `Fig.`, or `표` and `그림` | Table / Figure |
 | Academic | Box / Definition / Hypothesis / Research question label | Words before a box number, for example `가설` and `연구질문` | Box / Definition / Hypothesis / Research Question |
@@ -183,7 +183,7 @@ Without the plugin, numbered boxes show a small grey note on screen saying their
 | Cross-references `@tab:` / `@fig:` | No | Live Preview, reading view, PDF |
 | Box numbers and `@hyp:` / `@rq:` / `@def:` / `@box:` references | No | Live Preview, reading view, PDF |
 | The note's date under the PDF title | No | Yes |
-| Reference list layout in Live Preview | No | Yes |
+| Reference list layout (bullets dropped, hanging indent) | No | Live Preview, reading view, PDF |
 | Command `Renumber citations by first appearance` | No | Renumbers `[n]` in the text by first appearance and reorders the reference list to match; uncited entries move to the end |
 | Estimated PDF page count in the status bar | No | Yes; references are excluded, and the PDF export scale is taken into account |
 
@@ -209,7 +209,7 @@ The plugin lives in its own repository: [saint0721/srp-citations](https://github
 | B       | Todo   | Tomorrow |
 ```
 
-The theme hides the `<hr>` text and renders that row as a red horizontal divider across the table.
+The theme hides the `<hr>` text and renders that row as a red horizontal divider across the table in reading view and PDF; in Live Preview the rule spans the first cell.
 
 </details>
 

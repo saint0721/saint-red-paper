@@ -436,12 +436,12 @@ body {
   --callout-color: 120, 120, 120;
   --callout-icon: lucide-image;
   background: rgba(0, 0, 0, 0.018);
-  border: 1px dashed rgba(0, 0, 0, 0.28) !important;
-  border-radius: 0 !important;
   box-shadow: none;
   padding: 1.1rem 0.8rem 0.9rem;
   text-align: center;
 }
+
+:root:not(#srp-i) .callout[data-callout="figure"] { border: 1px dashed rgba(0, 0, 0, 0.28); border-radius: 0; }
 .callout[data-callout="figure"] .callout-title {
   justify-content: center;
   background: none;
@@ -456,11 +456,12 @@ body {
 }
 .callout[data-callout="figure"] .callout-content,
 .callout[data-callout="figure"] .callout-content :is(p, li) {
-  color: var(--text-muted) !important;
   font-size: 0.82em;
-  text-align: center !important;
   padding: 0;
 }
+
+:root:not(#srp-i) .callout[data-callout="figure"] .callout-content,
+:root:not(#srp-i) .callout[data-callout="figure"] .callout-content :is(p, li) { color: var(--text-muted); text-align: center; }
 .callout[data-callout="figure"] .callout-content :is(p, li) { font-size: 1em; margin: 0.2em 0; }
 .theme-dark .callout[data-callout="figure"] { background: rgba(255, 255, 255, 0.02); }
 
@@ -476,13 +477,12 @@ body {
 .callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) {
   --callout-color: 120, 120, 120;
   --callout-icon: lucide-square;
-  background: rgba(0, 0, 0, 0.018) !important;
-  border: 1px dashed rgba(0, 0, 0, 0.28) !important;
-  border-radius: 0 !important;
   box-shadow: none;
   padding: 0.85rem 1.05rem 0.75rem;
   margin: 1.1em 0;
 }
+
+:root:not(#srp-i) .callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) { background: rgba(0, 0, 0, 0.018); border: 1px dashed rgba(0, 0, 0, 0.28); border-radius: 0; }
 .callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) .callout-title {
   position: relative;
   align-items: baseline;
@@ -525,9 +525,11 @@ body {
 .callout[data-callout="box"] .callout-title-inner[data-srp-number]::before { content: none; }
 .callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) .callout-content,
 .callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) .callout-content :is(p, li) {
-  color: var(--text-normal) !important;
   padding: 0;
 }
+
+:root:not(#srp-i) .callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) .callout-content,
+:root:not(#srp-i) .callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) .callout-content :is(p, li) { color: var(--text-normal); }
 .callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) .callout-content > p { margin: 0 0 0.35em; }
 .callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) .callout-content :is(ul, ol) {
   margin: 0.2em 0 0;
@@ -535,9 +537,9 @@ body {
 }
 .callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) .callout-content li { margin: 0.18em 0; padding-left: 0.1em; }
 .callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) .callout-content li::marker { color: var(--srp-accent-strong); }
-.theme-dark .callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) { background: rgba(255, 255, 255, 0.02) !important; border-color: rgba(255, 255, 255, 0.28) !important; }
+:root:not(#srp-i) .theme-dark .callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) { background: rgba(255, 255, 255, 0.02); border-color: rgba(255, 255, 255, 0.28); }
 @media print {
-  .callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) { break-inside: avoid-page; page-break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) { page-break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) .callout-title::before { color: #cd2623; }
   .callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) .callout-title::after { background: #cd2623; }
   .callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) .callout-content li::marker { color: #cd2623; }
