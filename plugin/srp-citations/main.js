@@ -103,6 +103,8 @@ function collectLabels(text) {
         if (m) { cap = { line: j, ...splitId(m[2]) }; break; }
         if (t.trim()) break;
       }
+      // only a table with a caption is numbered (as with LaTeX \caption); the theme counts the same ones
+      if (!cap) continue;
       const entry = { line: i, number: tables.length + 1, caption: cap };
       tables.push(entry);
       if (cap && cap.id) ids.set(cap.id, { kind: 'tab', number: entry.number });
@@ -149,9 +151,11 @@ let gapCache = { text: null, lines: [] };
 // Split it into one paragraph per entry so each starts on its own line with the hanging indent.
 function splitReferenceLines(el, ctx, labels) {
   const info = ctx.getSectionInfo ? ctx.getSectionInfo(el) : null;
-  if (!info || !labels.refLines.has(info.lineStart)) return;
+  if (info ? !labels.refLines.has(info.lineStart) : !labels.refLines.size) return;
+  // PDF export renders the whole note at once without section info: there, only a paragraph whose every line starts with [n] is split
+  const isRefPara = (p) => info || p.textContent.split('\n').every((t) => /^\s*\[\d+\]/.test(t));
   for (const p of el.querySelectorAll('p')) {
-    if (p.closest('li, td, blockquote') || !p.textContent.includes('\n')) continue;
+    if (p.closest('li, td, blockquote') || !p.textContent.includes('\n') || !isRefPara(p)) continue;
     const parts = [document.createElement('p')];
     for (const node of [...p.childNodes]) {
       if (node.nodeType !== Node.TEXT_NODE || !node.textContent.includes('\n')) { parts[parts.length - 1].appendChild(node); continue; }
@@ -163,7 +167,7 @@ function splitReferenceLines(el, ctx, labels) {
     for (const q of parts) { while (q.lastChild && q.lastChild.nodeName === 'BR') q.lastChild.remove(); q.className = 'srp-ref-entry'; }
     p.replaceWith(...parts.filter((q) => q.textContent.trim()));
   }
-  if (!el.querySelector('p.srp-ref-entry')) for (const p of el.querySelectorAll(':scope > p')) p.classList.add('srp-ref-entry');
+  if (info && !el.querySelector('p.srp-ref-entry')) for (const p of el.querySelectorAll(':scope > p')) p.classList.add('srp-ref-entry');
 }
 
 function markSourceGap(el, ctx) {
@@ -283,6 +287,7 @@ module.exports = class SrpCitations extends Plugin {
       step('boxes', () => this.markBoxes(el, ctx, labels));
       step('xrefs', () => this.wrapXrefs(el, labels));
       step('numbered headings', () => markNumberedHeadings(el));
+      step('title date', () => this.markTitleDate(el, ctx, file));
     });
     this.registerEditorExtension(livePreviewExtension(this));
 
@@ -305,6 +310,22 @@ module.exports = class SrpCitations extends Plugin {
       if (v && v.file === f) this.schedulePages(4000);
     }));
     this.app.workspace.onLayoutReady(() => this.schedulePages(1000));
+  }
+
+  // The note's `# Title` (its first heading) carries the date from the properties (updated, else date, else created);
+  // the theme prints it under the paper title in PDF.
+  markTitleDate(el, ctx, file) {
+    const h1 = el.querySelector('h1');
+    if (!h1 || !file) return;
+    const cache = this.app.metadataCache.getFileCache(file);
+    const first = cache && cache.headings && cache.headings[0];
+    // PDF export renders without section info, so the heading is matched by its text
+    if (!first || first.level !== 1 || (h1.getAttribute('data-heading') || h1.textContent.trim()) !== first.heading) return;
+    const fm = ctx.frontmatter || (cache && cache.frontmatter) || {};
+    const raw = fm.updated || fm.date || fm.created;
+    if (!raw) return;
+    const date = String(Array.isArray(raw) ? raw[0] : raw).slice(0, 10);
+    h1.setAttribute('data-srp-date', date);
   }
 
   async labels(file) {
@@ -367,7 +388,10 @@ module.exports = class SrpCitations extends Plugin {
       if (!m && !fm) continue;
       if (fm) {
         // only a `그림:` line that belongs to an image table; elsewhere it stays ordinary text
-        const f = info && labels.figures.find((x) => x.figTable && x.capInfo && x.capInfo.line >= info.lineStart && x.capInfo.line <= info.lineEnd);
+        // without section info (PDF export) the caption is matched by its text
+        const capText = splitId(fm[2]).text;
+        const f = info ? labels.figures.find((x) => x.figTable && x.capInfo && x.capInfo.line >= info.lineStart && x.capInfo.line <= info.lineEnd)
+          : labels.figures.find((x) => x.figTable && x.capInfo && x.caption === capText);
         if (!f) continue;
         p.classList.add('srp-figure-caption', f.capInfo.above ? 'is-above' : 'is-below');
         p.textContent = f.caption;

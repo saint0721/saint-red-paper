@@ -1380,6 +1380,25 @@ a.tag,
   background: none;
 }
 
+
+/* PDF: inline code prints in body ink at body weight, so paths and names do not outshout the text.
+ * Code Styler's inline rules outrank these selectors, so its variables are set too. */
+@media print {
+  body:is(.theme-light, .theme-dark) .markdown-preview-view {
+    --code-styler-inline-colour: var(--text-normal);
+    --code-styler-inline-background-colour: transparent;
+    --code-styler-inline-font-weight: 500;
+  }
+
+  body:is(.theme-light, .theme-dark) .markdown-preview-view :is(:not(pre) > code, code.code-styler-inline) {
+    color: var(--text-normal);
+    background: none;
+    border-color: transparent;
+    box-shadow: none;
+    font-weight: 500;
+  }
+}
+
 /* ===== Integrated snippet: github-light-red-sidebar ===== */
 
 /* White sidebars with subtle depth for light themes */
@@ -2384,7 +2403,7 @@ settings:
   -
     id: srp-print-paper-title
     title: Paper title in PDF
-    description: PDF export only. The file-name title is centered and set larger like a paper title, without the rule under it, and properties are not printed.
+    description: PDF export only. The file-name title is centered and set larger like a paper title, without the rule under it, and properties are not printed. With SRP Citations, the note's date (updated, date, or created property) is printed under a # Title.
     type: class-toggle
     default: false
 */
@@ -3299,21 +3318,8 @@ body:is(.theme-light, .theme-dark) .workspace-split:is(.mod-left-split, .mod-rig
     content: none;
   }
 
-  body.srp-print-numbering .markdown-preview-view table:not(.table-view-table) {
-    counter-increment: srp-table;
-  }
-
-  body.srp-print-numbering .markdown-preview-view table:not(.table-view-table)::before {
-    content: var(--srp-table-label) " " counter(srp-table);
-    display: table-caption;
-    caption-side: top;
-    margin-bottom: 0.35em;
-    text-align: center;
-    font-size: 0.88em;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    color: var(--text-muted);
-  }
+  /* Only a table with a caption (`Table: …`, marked by SRP Citations) gets a number, as with LaTeX \caption;
+   * the counter lives on the caption below. */
 
   body.srp-print-numbering .markdown-preview-view .internal-embed.image-embed {
     counter-increment: srp-figure;
@@ -3505,6 +3511,22 @@ body.srp-paper-abstract .callout:is([data-callout="abstract"], [data-callout="su
   body.srp-print-paper-title :is(.metadata-container, .frontmatter-container, .mod-frontmatter, pre.frontmatter) {
     display: none !important;
   }
+
+  /* the note's date (properties: updated, date, or created; set by SRP Citations) under the title */
+  body.srp-print-paper-title .markdown-preview-view h1[data-srp-date]::after {
+    content: attr(data-srp-date);
+    display: block !important;
+    position: static;
+    width: auto;
+    height: auto;
+    margin-top: 0.5em;
+    border-radius: 0;
+    background: none;
+    font-size: 0.5em;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+  }
 }
 
 /* Academic: captions (the srp-citations plugin marks them; the theme styles them) */
@@ -3542,15 +3564,6 @@ body :is(.markdown-preview-view, .markdown-rendered) p.srp-table-caption.srp-tab
 
   body.srp-print-numbering .markdown-preview-view p.srp-table-caption::before {
     content: var(--srp-table-label) " " counter(srp-table) ". ";
-  }
-
-  body.srp-print-numbering .markdown-preview-view div:has(> p.srp-table-caption) + div table:not(.table-view-table) {
-    counter-increment: none;
-  }
-
-  body.srp-print-numbering .markdown-preview-view div:has(> p.srp-table-caption) + div table:not(.table-view-table)::before {
-    content: none;
-    display: none;
   }
 
   .markdown-preview-view div:has(> p.srp-table-caption) {
@@ -3629,8 +3642,6 @@ body :is(.markdown-preview-view, .markdown-rendered) p.srp-figure-caption.is-bel
   }
 }
 @media print {
-  body.srp-print-numbering .markdown-preview-view table:has(.internal-embed.image-embed) { counter-increment: none; }
-  body.srp-print-numbering .markdown-preview-view table:has(.internal-embed.image-embed)::before { content: none; display: none; }
   body.srp-print-numbering .markdown-preview-view table .internal-embed.image-embed { counter-increment: none; }
   body.srp-print-numbering .markdown-preview-view table .internal-embed.image-embed::after { content: none; display: none; }
   body.srp-print-numbering .markdown-preview-view p.srp-figure-caption { counter-increment: srp-figure; }

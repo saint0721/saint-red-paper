@@ -1,0 +1,267 @@
+/* @settings
+name: Saint Red Paper
+id: saint-red-paper
+settings:
+  -
+    id: srp-layout
+    title: Layout
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: srp-note-width
+    title: Note width
+    type: variable-number-slider
+    default: 920
+    min: 760
+    max: 1280
+    step: 10
+    format: px
+  -
+    id: srp-inline-title-rule-width
+    title: Inline title rule width
+    type: variable-number-slider
+    default: 82
+    min: 40
+    max: 140
+    step: 2
+    format: px
+  -
+    id: srp-h1-rule-width
+    title: H1 rule width
+    type: variable-number-slider
+    default: 74
+    min: 40
+    max: 140
+    step: 2
+    format: px
+  -
+    id: srp-sidebar
+    title: Sidebar
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: gh-sidebar-accent-custom
+    title: Sidebar active accent
+    type: variable-color
+    format: hex
+    default: '#cd2623'
+    opacity: false
+  -
+    id: gh-sidebar-active-custom
+    title: Sidebar active background
+    type: variable-color
+    format: hex
+    default: '#fff7f5'
+    opacity: false
+  -
+    id: gh-sidebar-shadow-opacity
+    title: Sidebar edge shadow opacity
+    type: variable-number-slider
+    default: 0.14
+    min: 0
+    max: 0.3
+    step: 0.01
+  -
+    id: srp-links-tags
+    title: Links and Tags
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: srp-link-custom
+    title: Link color
+    type: variable-color
+    format: hex
+    default: '#cd2623'
+    opacity: false
+  -
+    id: srp-link-hover-custom
+    title: Link hover color
+    type: variable-color
+    format: hex
+    default: '#cd2623'
+    opacity: false
+  -
+    id: srp-link-style
+    title: Link color preset
+    description: Academic blue separates clickable links from red emphasis. The preset replaces the custom link colors above; list markers stay red.
+    type: class-select
+    allowEmpty: false
+    default: srp-link-theme
+    options:
+      -
+        label: Theme red
+        value: srp-link-theme
+      -
+        label: Academic blue
+        value: srp-link-blue
+  -
+    id: srp-tag-radius
+    title: Tag shape
+    type: variable-select
+    default: '999px'
+    allowEmpty: false
+    options:
+      -
+        label: Pill
+        value: '999px'
+      -
+        label: Rounded
+        value: '12px'
+      -
+        label: Square
+        value: '4px'
+  -
+    id: srp-tables
+    title: Tables
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: srp-table-padding-y-custom
+    title: Table vertical padding
+    type: variable-number-slider
+    default: 0.30
+    min: 0.14
+    max: 0.60
+    step: 0.02
+    format: em
+  -
+    id: srp-table-style
+    title: Table style
+    description: IEEE draws a top rule, a header rule, light row rules, and a bottom rule, and fits the table to its content. A single note can opt in with cssclasses ieee-table.
+    type: class-select
+    allowEmpty: false
+    default: srp-table-paper
+    options:
+      -
+        label: Paper
+        value: srp-table-paper
+      -
+        label: IEEE
+        value: srp-table-ieee
+      -
+        label: Booktabs
+        value: srp-table-booktabs
+  -
+    id: srp-print
+    title: PDF export
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: srp-print-keep-together
+    title: Keep blocks together in PDF
+    description: Headings never sit alone at the bottom of a page, short tables, figures, callouts, and code stay on one page, long tables repeat their header, and links print as plain colored text.
+    type: class-toggle
+    default: true
+  -
+    id: srp-academic
+    title: Academic
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: srp-print-numbering
+    title: Number headings, tables, and figures in PDF
+    description: PDF export only. H2 becomes 1., 2., H3 becomes 1.1, tables get a label above and images a label below. Leave off for notes whose headings are already numbered by hand. Not shown on screen, because Obsidian renders long notes in pieces and on-screen counters would restart.
+    type: class-toggle
+    default: false
+  -
+    id: srp-table-label
+    title: Table label
+    type: variable-text
+    default: Table
+    quotes: true
+  -
+    id: srp-figure-label
+    title: Figure label
+    type: variable-text
+    default: Figure
+    quotes: true
+  -
+    id: srp-box-label
+    title: Box label
+    description: Label before the number of a `> [!box]` callout (Box 1, 상자 1).
+    type: variable-text
+    default: Box
+    quotes: true
+  -
+    id: srp-definition-label
+    title: Definition label
+    description: Label before the number of a `> [!definition]` box (Definition 1, 정의 1).
+    type: variable-text
+    default: Definition
+    quotes: true
+  -
+    id: srp-hypothesis-label
+    title: Hypothesis label
+    description: Label before the number of a `> [!hypothesis]` box (Hypothesis 1, 가설 1).
+    type: variable-text
+    default: Hypothesis
+    quotes: true
+  -
+    id: srp-rq-label
+    title: Research question label
+    description: Label before the number of a `> [!rq]` box (Research Question 1, 연구질문 1).
+    type: variable-text
+    default: Research Question
+    quotes: true
+  -
+    id: srp-reference-list
+    title: Reference list layout
+    description: Lists right after a heading named References, Bibliography, 참고문헌, or 출처 drop their bullets and use a hanging indent, like a paper's reference list (reading view and PDF).
+    type: class-toggle
+    default: true
+  -
+    id: srp-korean-wrap
+    title: Break Korean lines between words
+    description: Korean and other CJK text wraps only between words (word-break keep-all), so a word like 상호작용 is never split across lines, including in table cells. Long URLs still wrap.
+    type: class-toggle
+    default: true
+  -
+    id: srp-justify
+    title: Justify body text
+    description: Paragraphs and list items align to both edges like a printed paper. Headings, tables, and code are not affected.
+    type: class-toggle
+    default: false
+  -
+    id: srp-compact-tables
+    title: Smaller table text
+    description: Table text is set a step smaller than body text, as in papers, so tables take less width.
+    type: class-toggle
+    default: false
+  -
+    id: srp-paper-footnotes
+    title: Paper-style footnotes
+    description: Footnote marks become small superscript numbers, and the footnote list sits under a short rule in smaller text.
+    type: class-toggle
+    default: false
+  -
+    id: srp-paper-abstract
+    title: Paper-style abstract callout
+    description: The abstract callout (> [!abstract]) becomes an indented block in smaller text with an Abstract heading, like the first page of a paper.
+    type: class-toggle
+    default: false
+  -
+    id: srp-print-plain-links
+    title: Plain internal links in PDF
+    description: PDF export only. Links to other notes print as ordinary text, since they do not open outside the vault. External links and citation numbers keep their color.
+    type: class-toggle
+    default: false
+  -
+    id: srp-print-hr-page-break
+    title: Horizontal rule starts a new PDF page
+    description: PDF export only. A --- line in the note becomes a page break instead of a rule.
+    type: class-toggle
+    default: false
+  -
+    id: srp-print-paper-title
+    title: Paper title in PDF
+    description: PDF export only. The file-name title is centered and set larger like a paper title, without the rule under it, and properties are not printed. With SRP Citations, the note's date (updated, date, or created property) is printed under a # Title.
+    type: class-toggle
+    default: false
+*/
+

@@ -1,18 +1,30 @@
 # Changelog
 
-## Unreleased
+## 1.0.0 - 2026-12-03
+
+### Docs
+- README rewritten around the theme's purpose (notes written by AI agents, read by people), with new light, dark, figure, and PDF captures and a ready-to-paste instruction block for agents.
+
+### Repository
+- `theme.css` is built from modules in `src/` with `./build.sh` (`--check` verifies); the old, unused `src/theme/` split was removed.
 
 ### Research writing
 - Added paper boxes in the style of LaTeX `amsthm`: `> [!box]`, `> [!definition]`, `> [!hypothesis]`, and `> [!rq]` share one frame (faint wash, square corners, dashed grey rule, italic title led by a red square, red list markers) and are not split across PDF pages. The plain box is unnumbered; the others are numbered per kind, with their labels in Style Settings.
 - Added a Booktabs table style (Tables), also available to one note with `cssclasses: [booktabs]`.
 - PDF heading numbering skips headings that already carry their own number (`1.`, `2.1`, `II.`), so they no longer print twice (`1. 1. Introduction`). The reference list heading (References, Bibliography, 참고문헌, 출처) stays unnumbered.
 - Reference lines written one per line without bullets (`\[1\] …`) keep their hanging indent in reading view and PDF, one entry per line.
+- PDF numbering counts only tables with a caption (`Table: …`), as with LaTeX `\caption`: an uncaptioned table, such as a note's opening overview table, no longer prints a bare `Table n`.
+- Inline code prints in body ink and weight in PDF, Code Styler included.
+- With Paper title in PDF, the note's date (`updated`, `date`, or `created` property) prints under its `# Title`.
 
 ### SRP Citations
 - Box numbers in every view, `{#hyp:id}` (or `box:`, `def:`, `rq:`) on the title line, and `@hyp:id` references; a Korean particle glued to a reference stays plain text.
 - Fixed reading view leaving citations, captions, boxes, and references unmarked in a block when the blank-line spacing step failed; each step now runs on its own.
 - Kept a figure caption with the figure above it.
 - Marks headings that already start with a number (`1.`, `2.1`, `II.`) so the theme's PDF numbering leaves them alone.
+- Table numbers for `@tab:` references count only captioned tables, matching the PDF.
+- PDF export: figure captions under image tables (`그림: …`) and one-per-line reference entries now work in PDF too; export renders the whole note without section info, so both are matched by their text there.
+- Marks the note's `# Title` with its date for the theme's PDF title.
 - Splits reference lines written one per line into one paragraph per entry in reading view; with strict line breaks on they used to run together.
 
 ## 0.5.0 - 2026-11-26

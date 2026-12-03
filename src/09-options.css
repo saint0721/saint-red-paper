@@ -1,0 +1,120 @@
+/* Link color preset: academic blue (Style Settings > Links and Tags > Link color preset) */
+
+.theme-light.srp-link-blue {
+  --srp-link-preset: #1f5aa6;
+  --srp-link-hover-preset: #2f73c9;
+  --link-color: #1f5aa6;
+  --link-color-hover: #2f73c9;
+  --link-external-color: #1f5aa6;
+  --link-external-color-hover: #2f73c9;
+  --link-unresolved-color: #1f5aa6;
+}
+
+.theme-dark.srp-link-blue {
+  --srp-link-preset: #8fb4e8;
+  --srp-link-hover-preset: #b5cff2;
+  --link-color: #8fb4e8;
+  --link-color-hover: #b5cff2;
+  --link-external-color: #8fb4e8;
+  --link-external-color-hover: #b5cff2;
+  --link-unresolved-color: #8fb4e8;
+}
+
+.srp-link-blue :is(.markdown-rendered, .markdown-preview-view, .metadata-container) :is(a.internal-link, a.external-link),
+.srp-link-blue .markdown-source-view.mod-cm6 :is(.cm-hmd-internal-link, .cm-link, .cm-url) {
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--srp-link-preset) 28%, transparent);
+}
+
+.srp-link-blue :is(.markdown-rendered, .markdown-preview-view, .metadata-container) :is(a.internal-link, a.external-link):hover,
+.srp-link-blue .markdown-source-view.mod-cm6 :is(.cm-hmd-internal-link, .cm-link, .cm-url):hover {
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--srp-link-hover-preset) 55%, transparent);
+}
+
+.srp-link-blue :is(.markdown-rendered, .markdown-preview-view) a.internal-link.is-unresolved {
+  color: color-mix(in srgb, var(--srp-link-preset) 55%, transparent);
+}
+
+/* IEEE table style (Style Settings > Tables > Table style, or cssclasses: ieee-table)
+ * Top rule and bottom rule (2px), header rule (1px), light row rules; the table fits its content. */
+
+:is(body.srp-table-ieee, .theme-light .ieee-table, .theme-dark .ieee-table) .table-wrapper {
+  width: fit-content;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+:is(body.srp-table-ieee, .theme-light .ieee-table, .theme-dark .ieee-table) :is(table:not(.table-view-table), .table-editor) {
+  width: auto;
+  max-width: 100%;
+}
+
+:is(body.srp-table-ieee, .theme-light .ieee-table, .theme-dark .ieee-table) :is(table:not(.table-view-table), .table-editor) th {
+  border-top: 2px solid var(--srp-markdown-table-header-rule);
+  border-bottom: 1px solid var(--srp-markdown-table-header-rule);
+  padding-top: calc(var(--srp-table-padding-y) + 0.22em);
+  padding-bottom: calc(var(--srp-table-padding-y) + 0.18em);
+}
+
+:is(body.srp-table-ieee, .theme-light .ieee-table, .theme-dark .ieee-table) :is(table:not(.table-view-table), .table-editor) td {
+  border-top: 1px solid var(--srp-markdown-table-rule);
+}
+
+:is(body.srp-table-ieee, .theme-light .ieee-table, .theme-dark .ieee-table) :is(table:not(.table-view-table), .table-editor) tbody tr:last-child td {
+  border-bottom: 2px solid var(--srp-markdown-table-header-rule);
+}
+
+/* Booktabs tables (LaTeX booktabs): heavy top rule, light rule under the header, no rules between rows, heavy
+   bottom rule, all in the theme's table rule color (red in light mode). Style Settings > Table style > Booktabs, or one note with cssclasses booktabs */
+:is(body.srp-table-booktabs, .theme-light .booktabs, .theme-dark .booktabs) :is(table:not(.table-view-table), .table-editor) th {
+  border-top: 2.4px solid var(--srp-markdown-table-header-rule);
+  border-bottom: 0.8px solid var(--srp-markdown-table-header-rule);
+  padding-top: calc(var(--srp-table-padding-y) + 0.25em);
+  padding-bottom: calc(var(--srp-table-padding-y) + 0.2em);
+}
+:is(body.srp-table-booktabs, .theme-light .booktabs, .theme-dark .booktabs) :is(table:not(.table-view-table), .table-editor) td {
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+}
+:is(body.srp-table-booktabs, .theme-light .booktabs, .theme-dark .booktabs) :is(table:not(.table-view-table), .table-editor) tbody tr:last-child td {
+  border-bottom: 2.4px solid var(--srp-markdown-table-header-rule) !important;
+}
+
+/* PDF export: keep blocks together (Style Settings > PDF export) */
+
+@media print {
+  body.srp-print-keep-together .markdown-preview-view :is(h1, h2, h3, h4, h5, h6) {
+    break-after: avoid-page;
+    break-inside: avoid;
+  }
+
+  body.srp-print-keep-together .markdown-preview-view p {
+    orphans: 3;
+    widows: 3;
+  }
+
+  body.srp-print-keep-together .markdown-preview-view .table-wrapper,
+  body.srp-print-keep-together .markdown-preview-view :is(img, figure, .callout, blockquote, pre, .math-block, .mermaid) {
+    break-inside: avoid-page;
+  }
+
+  body.srp-print-keep-together .markdown-preview-view thead {
+    display: table-header-group;
+  }
+
+  body.srp-print-keep-together .markdown-preview-view :is(a.internal-link, a.external-link) {
+    box-shadow: none;
+  }
+}
+
+/* Citation numbers: [n] takes the link color everywhere. Live Preview marks a bare [n]
+ * as cm-hmd-barelink; reading view and PDF need a span.srp-cite from a post-processor
+ * (any plugin may add it, the theme only styles it). */
+
+:is(.theme-light, .theme-dark) .markdown-source-view.mod-cm6 .cm-hmd-barelink,
+:is(.theme-light, .theme-dark) .srp-cite {
+  color: var(--link-color);
+  box-shadow: none;
+  text-decoration: none;
+}
+

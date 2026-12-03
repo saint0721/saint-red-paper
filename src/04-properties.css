@@ -31,7 +31,7 @@
   height: 6px;
   margin-right: 8px;
   border-radius: 999px;
-  background: var(--gh-sidebar-accent-custom, var(--gh-sidebar-accent));
+  background: var(--gh-sidebar-accent-custom, var(--gh-sidebar-accent-default));
   vertical-align: middle;
   transform: translateY(-1px);
 }
@@ -55,8 +55,8 @@
   width: 5px;
   height: 5px;
   border-radius: 999px;
-  background: var(--gh-sidebar-accent-custom, var(--gh-sidebar-accent));
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--gh-sidebar-accent-custom, var(--gh-sidebar-accent)) 10%, transparent);
+  background: var(--gh-sidebar-accent-custom, var(--gh-sidebar-accent-default));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--gh-sidebar-accent-custom, var(--gh-sidebar-accent-default)) 10%, transparent);
   opacity: 0.9;
 }
 
@@ -86,7 +86,7 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: color-mix(in srgb, var(--gh-sidebar-accent-custom, var(--gh-sidebar-accent)) 64%, var(--text-muted));
+  color: color-mix(in srgb, var(--gh-sidebar-accent-custom, var(--gh-sidebar-accent-default)) 64%, var(--text-muted));
 }
 
 :is(.theme-light, .theme-dark) .metadata-property-value {
@@ -114,7 +114,7 @@
 }
 
 :is(.theme-light, .theme-dark) .metadata-container .clickable-icon[aria-label="일일 노트 열기"] {
-  color: color-mix(in srgb, var(--gh-sidebar-accent-custom, var(--gh-sidebar-accent)) 82%, var(--text-muted));
+  color: color-mix(in srgb, var(--gh-sidebar-accent-custom, var(--gh-sidebar-accent-default)) 82%, var(--text-muted));
 }
 
 :is(.theme-light, .theme-dark) .metadata-add-button {

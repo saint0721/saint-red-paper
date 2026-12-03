@@ -81,7 +81,7 @@
 
 :is(.theme-light, .theme-dark) :is(.markdown-rendered, .markdown-preview-view)
   :where(table:not(.table-view-table), .table-editor) tbody tr
-  :is(td:empty, td:has(> br:only-child)) {
+  td:empty {
   padding-top: var(--srp-markdown-table-empty-row-padding-y);
   padding-bottom: var(--srp-markdown-table-empty-row-padding-y);
   line-height: 0.8;
@@ -119,109 +119,5 @@
   .cm-table-widget :is(.table-row-btn, .table-col-btn):hover {
   color: var(--text-muted);
   opacity: 0.7;
-}
-
-/* Dataview showcase styling */
-
-:is(.theme-light, .theme-dark) :is(.markdown-rendered, .markdown-preview-view)
-  :where(.block-language-dataview, .block-language-dataviewjs) {
-  border-radius: var(--srp-dataview-radius);
-  overflow-y: hidden;
-  padding: 0;
-  background: var(--srp-dataview-surface);
-  border: 1px solid var(--srp-dataview-border);
-  box-shadow: var(--srp-dataview-shadow);
-}
-
-:is(.theme-light, .theme-dark) :is(.markdown-rendered, .markdown-preview-view)
-  :where(.block-language-dataview, .block-language-dataviewjs) > .dataview {
-  overflow: hidden;
-}
-
-:is(.theme-light, .theme-dark) :is(.markdown-rendered, .markdown-preview-view)
-  :where(.table-view-table, table.dataview) {
-  width: 100%;
-  margin: 0;
-  border-collapse: separate;
-  border-spacing: 0;
-  border: 0;
-  border-radius: var(--srp-dataview-radius);
-  overflow: hidden;
-  background: transparent;
-  box-shadow: none;
-}
-
-:is(.theme-light, .theme-dark) :is(.markdown-rendered, .markdown-preview-view)
-  :where(.table-view-table, table.dataview) > thead,
-:is(.theme-light, .theme-dark) :is(.markdown-rendered, .markdown-preview-view)
-  :where(.table-view-table, table.dataview) > tbody {
-  background: transparent;
-}
-
-:is(.theme-light, .theme-dark) :is(.markdown-rendered, .markdown-preview-view)
-  :where(.table-view-tr-header, table.dataview thead tr) {
-  background-color: var(--srp-dataview-header-surface);
-}
-
-:is(.theme-light, .theme-dark) :is(.markdown-rendered, .markdown-preview-view)
-  :where(.table-view-th, table.dataview th) {
-  padding: 0.58rem 0.9rem;
-  background: none;
-  background-color: var(--srp-dataview-header-surface);
-  border-bottom: 2px solid var(--srp-dataview-header-border);
-  color: var(--srp-dataview-header-text);
-  font-size: inherit;
-  font-weight: 700;
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-:is(.theme-light, .theme-dark) :is(.markdown-rendered, .markdown-preview-view)
-  :where(.table-view-th, table.dataview th) .dataview.small-text {
-  color: var(--srp-link-custom, var(--srp-link));
-  font-weight: 700;
-  margin-left: 0.4rem;
-}
-
-:is(.theme-light, .theme-dark) :is(.markdown-rendered, .markdown-preview-view)
-  :where(.table-view-td, table.dataview td) {
-  padding: 0.56rem 0.9rem;
-  border-color: transparent;
-  vertical-align: top;
-}
-
-:is(.theme-light, .theme-dark) :is(.markdown-rendered, .markdown-preview-view)
-  :where(.table-view-tbody tr, table.dataview tbody tr):hover {
-  background: var(--srp-dataview-row-hover);
-}
-
-:is(.theme-light, .theme-dark) :is(.markdown-rendered, .markdown-preview-view)
-  :where(.table-view-th, table.dataview th):first-child {
-  border-top-left-radius: var(--srp-dataview-radius-inner);
-}
-
-:is(.theme-light, .theme-dark) :is(.markdown-rendered, .markdown-preview-view)
-  :where(.table-view-th, table.dataview th):last-child {
-  border-top-right-radius: var(--srp-dataview-radius-inner);
-}
-
-:is(.theme-light, .theme-dark) :is(.markdown-rendered, .markdown-preview-view)
-  :where(.table-view-tbody tr:last-child td:first-child, table.dataview tbody tr:last-child td:first-child) {
-  border-bottom-left-radius: var(--srp-dataview-radius-inner);
-}
-
-:is(.theme-light, .theme-dark) :is(.markdown-rendered, .markdown-preview-view)
-  :where(.table-view-tbody tr:last-child td:last-child, table.dataview tbody tr:last-child td:last-child) {
-  border-bottom-right-radius: var(--srp-dataview-radius-inner);
-}
-
-:is(.theme-light, .theme-dark) :is(.markdown-rendered, .markdown-preview-view)
-  :where(.table-view-table, table.dataview) a.internal-link {
-  color: var(--text-normal);
-}
-
-:is(.theme-light, .theme-dark) :is(.markdown-rendered, .markdown-preview-view)
-  :where(.table-view-table, table.dataview) a.internal-link:hover {
-  color: var(--srp-link-custom, var(--srp-link));
 }
 
