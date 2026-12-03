@@ -70,18 +70,9 @@ body,
   --font-interface-theme: "SUIT", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-editor-theme: var(--srp-font-note);
   --font-monospace-theme: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Monaco, "SUIT", monospace;
-  --notion-paper: var(--background-primary);
-  --notion-surface: var(--background-primary-alt);
-  --notion-border: rgba(205, 38, 35, 0.08);
   --notion-text: #37352f;
   --notion-muted: #6b6760;
-  --notion-red: #cd2623;
-  --notion-red-soft: rgba(205, 38, 35, 0.04);
   --srp-accent-strong: #cd2623;
-  --srp-accent-soft: rgba(205, 38, 35, 0.035);
-  --srp-accent-line: rgba(205, 38, 35, 0.16);
-  --srp-surface-soft: #fffaf8;
-  --srp-surface-muted: #fff7f4;
   --srp-text-strong: #2f342d;
   --srp-link: #cd2623;
   --srp-link-hover: #cd2623;
@@ -101,18 +92,9 @@ body,
 .theme-dark .markdown-source-view.mod-cm6 .cm-scroller,
 .theme-dark .markdown-preview-view,
 .theme-dark .markdown-rendered {
-  --notion-paper: #141113;
-  --notion-surface: #181416;
-  --notion-border: rgba(240, 142, 130, 0.14);
   --notion-text: #f0e8e5;
   --notion-muted: #b9aba7;
-  --notion-red: #f08e82;
-  --notion-red-soft: rgba(240, 142, 130, 0.10);
   --srp-accent-strong: #f08e82;
-  --srp-accent-soft: rgba(240, 142, 130, 0.08);
-  --srp-accent-line: rgba(240, 142, 130, 0.24);
-  --srp-surface-soft: #1b1718;
-  --srp-surface-muted: #161214;
   --srp-text-strong: #fff4f1;
   --srp-link: #f0a39a;
   --srp-link-hover: #ffc0b8;

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 - 2026-12-03
+
+- Redesigned the sidebars: both stay on the paper with no cards, gradients, or shadows, and every list (files, search, tags, outline, bookmarks, backlinks) shares the file explorer's plain rows, soft hover tint, and red underline for the open item. The right sidebar's outline, backlink, tag, and graph panes lose their rounded gradient cards. Light and dark now share one set of rules.
+- Removed the Agent Client styling and every gradient decoration.
+- `theme.css` is now minified from the readable modules in `src/` (`tools/minify.py`), and unused rules and variables are gone: 141 KB to 80 KB, below the Community directory's size warning.
+- Shorter Style Settings descriptions.
+
 ## 1.0.1 - 2026-12-03
 
 - SRP Citations moved to its own repository, [saint0721/srp-citations](https://github.com/saint0721/srp-citations), for the Obsidian community plugin directory; `plugin/` was removed from this repository.

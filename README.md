@@ -194,8 +194,8 @@ The plugin lives in its own repository: [saint0721/srp-citations](https://github
 - **Paper tables.** Markdown and Dataview tables get a paper treatment, centered, with quiet rules. An optional red divider row: put `<hr>` in the first cell of an empty row.
 - **Live Preview matches reading view.** Heading rules, table spacing, list bullets, captions, and the reference list look the same while you write.
 - **A matching dark mode** with the same structure, not a token-only fallback.
-- **Workspace.** Plain white sidebars, square explorer rows with a red selection mark, and quieter properties.
-- **Plugin styling** for `Dataview`, `Code Styler`, `Agent Client`, and `make.md`'s Navigator when they are installed. The theme bundles no plugin features, and everything degrades safely without them.
+- **Quiet sidebars.** Both sidebars stay on the paper, with no cards, gradients, or shadows: every list (files, search, tags, outline, bookmarks) uses the same plain rows, a soft tint on hover, and a red underline for the open item. Properties sit as a quiet list under the title.
+- **Plugin styling** for `Dataview`, `Code Styler`, and `make.md` when they are installed. The theme bundles no plugin features, and everything degrades safely without them.
 - **Style Settings** for note and paragraph width, heading and title rules, sidebar accents, links, tags, table style and density, and the PDF and Academic options above. The theme works the same without Style Settings.
 
 <details>
@@ -222,12 +222,12 @@ The theme hides the `<hr>` text and renders that row as a red horizontal divider
 
 ## For contributors
 
-`theme.css` is built from the modules in `src/` (`01-base.css` … `10-academic.css`). Edit the modules, run `./build.sh`, and commit both; `./build.sh --check` fails when `theme.css` is out of date. Before a release, check reading view, Live Preview, dark mode, and a PDF export.
+`theme.css` is built from the readable modules in `src/` (`01-base.css` … `10-academic.css`) and minified by `tools/minify.py` (comments and extra whitespace go; the Style Settings block stays). Edit the modules, run `./build.sh`, and commit both; `./build.sh --check` fails when `theme.css` is out of date. Before a release, check reading view, Live Preview, dark mode, and a PDF export.
 
 ## Included files
 
 - `theme.css`, `manifest.json`: the theme as Obsidian loads it
-- `src/`, `build.sh`: the CSS modules `theme.css` is built from
+- `src/`, `build.sh`, `tools/minify.py`: the readable CSS modules and the build that minifies them into `theme.css`
 - `assets/`: README and Community directory images
 - `CHANGELOG.md`: release notes
 

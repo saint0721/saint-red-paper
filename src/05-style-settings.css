@@ -86,7 +86,7 @@ settings:
   -
     id: srp-link-style
     title: Link color preset
-    description: Academic blue separates clickable links from red emphasis. The preset replaces the custom link colors above; list markers stay red.
+    description: Academic blue separates links from red emphasis and replaces the custom link colors above.
     type: class-select
     allowEmpty: false
     default: srp-link-theme
@@ -131,7 +131,7 @@ settings:
   -
     id: srp-table-style
     title: Table style
-    description: IEEE draws a top rule, a header rule, light row rules, and a bottom rule, and fits the table to its content. A single note can opt in with cssclasses ieee-table.
+    description: Top, header, and bottom rules with light row rules; the table fits its content. One note can use cssclasses ieee-table.
     type: class-select
     allowEmpty: false
     default: srp-table-paper
@@ -154,7 +154,7 @@ settings:
   -
     id: srp-print-keep-together
     title: Keep blocks together in PDF
-    description: Headings never sit alone at the bottom of a page, short tables, figures, callouts, and code stay on one page, long tables repeat their header, and links print as plain colored text.
+    description: Keeps headings with their text and short tables, figures, callouts, and code on one page; long tables repeat their header.
     type: class-toggle
     default: true
   -
@@ -166,19 +166,19 @@ settings:
   -
     id: srp-companion-info
     title: Companion plugin
-    description: "Captions, table and figure numbers, box numbers, @tab: / @fig: / @hyp: references, citation jump and preview, and the date under the PDF title need the SRP Citations plugin (Settings → Community plugins → Browse → SRP Citations). A theme can only style the page; it cannot read the note."
+    description: "Captions, numbers, references, citation jump and preview, and the PDF date need the SRP Citations plugin (Community plugins)."
     type: info-text
     markdown: false
   -
     id: srp-hide-plugin-hint
     title: Hide the SRP Citations hint
-    description: Without SRP Citations, numbered boxes show a small grey note on screen saying their number needs the plugin. Turn this on to hide it.
+    description: Without SRP Citations, numbered boxes show a small grey hint on screen. Turn on to hide it.
     type: class-toggle
     default: false
   -
     id: srp-print-numbering
     title: Number headings, tables, and figures in PDF
-    description: PDF export only. H2 becomes 1., 2., H3 becomes 1.1, captioned tables get a label above and images a label below. Leave off for notes whose headings are already numbered by hand. Not shown on screen, because Obsidian renders long notes in pieces and on-screen counters would restart.
+    description: PDF only. Numbers H2 and H3 headings, captioned tables, and images. Leave off if headings carry their own numbers.
     type: class-toggle
     default: false
   -
@@ -224,43 +224,43 @@ settings:
   -
     id: srp-reference-list
     title: Reference list layout
-    description: Lists right after a heading named References, Bibliography, 참고문헌, or 출처 drop their bullets and use a hanging indent, like a paper's reference list (reading view and PDF).
+    description: Lists under a References, Bibliography, 참고문헌, or 출처 heading drop bullets and use a hanging indent.
     type: class-toggle
     default: true
   -
     id: srp-korean-wrap
     title: Break Korean lines between words
-    description: Korean and other CJK text wraps only between words (word-break keep-all), so a word like 상호작용 is never split across lines, including in table cells. Long URLs still wrap.
+    description: Korean and other CJK text breaks only between words, so a word is never split across lines.
     type: class-toggle
     default: true
   -
     id: srp-justify
     title: Justify body text
-    description: Paragraphs and list items align to both edges like a printed paper. Headings, tables, and code are not affected.
+    description: Paragraphs and list items align to both edges. Headings, tables, and code are not affected.
     type: class-toggle
     default: false
   -
     id: srp-compact-tables
     title: Smaller table text
-    description: Table text is set a step smaller than body text, as in papers, so tables take less width.
+    description: Table text one step smaller than body text.
     type: class-toggle
     default: false
   -
     id: srp-paper-footnotes
     title: Paper-style footnotes
-    description: Footnote marks become small superscript numbers, and the footnote list sits under a short rule in smaller text.
+    description: Small superscript footnote marks and a smaller footnote list under a short rule.
     type: class-toggle
     default: false
   -
     id: srp-paper-abstract
     title: Paper-style abstract callout
-    description: The abstract callout (> [!abstract]) becomes an indented block in smaller text with an Abstract heading, like the first page of a paper.
+    description: "> [!abstract] becomes an indented block with an Abstract heading, like a paper."
     type: class-toggle
     default: false
   -
     id: srp-print-plain-links
     title: Plain internal links in PDF
-    description: PDF export only. Links to other notes print as ordinary text, since they do not open outside the vault. External links and citation numbers keep their color.
+    description: PDF only. Links to other notes print as plain text; external links and citations keep their color.
     type: class-toggle
     default: false
   -
@@ -272,7 +272,7 @@ settings:
   -
     id: srp-print-paper-title
     title: Paper title in PDF
-    description: PDF export only. The file-name title is centered and set larger like a paper title, without the rule under it, and properties are not printed. With SRP Citations, the note's date (updated, date, or created property) is printed under a # Title.
+    description: PDF only. Centers a leading # Title like a paper title, hides properties, and prints the note date under it (with SRP Citations).
     type: class-toggle
     default: false
 */
