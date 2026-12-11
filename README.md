@@ -39,7 +39,7 @@ Requires Obsidian `1.1.9` or later.
 
 1. Open `Settings -> Appearance -> Themes -> Manage`.
 2. Search for `Saint Red Paper`, then install and select it.
-3. Optional: install the companion plugin [SRP Citations](#companion-plugin-srp-citations) for captions, numbering, and cross-references.
+3. Recommended: install the companion plugin **SRP Citations** from its [plugin page](https://community.obsidian.md/plugins/srp-citations) (the page's Install button opens it in Obsidian) for citations, numbered captions, boxes and equations, and cross-references. [What it adds](#companion-plugin-srp-citations).
 
 <details>
 <summary>Manual install and git clone</summary>
@@ -171,7 +171,7 @@ Numbers and references need SRP Citations; without it the boxes keep their frame
 
 An Obsidian theme is CSS only: it can style what Obsidian puts on the page, but it cannot read the note. The features that need to (citations, captions, numbering, cross-references, renumbering) live in the small companion plugin **SRP Citations**. Without it, the theme still colors citation numbers in Live Preview and lays out the reference list in reading view.
 
-Install it from `Settings -> Community plugins -> Browse` by searching for **SRP Citations**. Until it appears there, download `main.js`, `manifest.json`, and `styles.css` from its [latest release](https://github.com/saint0721/srp-citations/releases/latest) into `.obsidian/plugins/srp-citations/` and enable it in `Settings -> Community plugins`.
+**Install:** open its [plugin page](https://community.obsidian.md/plugins/srp-citations) and press Install, which opens it in Obsidian; or in Obsidian go to `Settings -> Community plugins -> Browse` and search for **SRP Citations**. Then turn it on in `Settings -> Community plugins`. A theme cannot install a plugin by itself, so this is one extra step.
 
 Without the plugin, numbered boxes show a small grey note on screen saying their number needs it; `Style Settings -> Academic -> Hide the SRP Citations hint` turns that off.
 
@@ -180,12 +180,15 @@ Without the plugin, numbered boxes show a small grey note on screen saying their
 | Citation numbers in the link color | Live Preview | Live Preview, reading view, PDF |
 | Click a citation to jump to its reference, hover to preview it | No | Yes |
 | Table and figure captions, numbered | No | Live Preview, reading view, PDF |
-| Cross-references `@tab:` / `@fig:` | No | Live Preview, reading view, PDF |
+| Cross-references `@tab:` / `@fig:` / `@eq:` | No | Live Preview, reading view, PDF |
+| Equation numbers for labelled display equations (`$$ … % {#eq:name} $$`) | No | Live Preview, reading view, PDF |
 | Box numbers and `@hyp:` / `@rq:` / `@def:` / `@box:` references | No | Live Preview, reading view, PDF |
 | The note's date under the PDF title | No | Yes |
 | Reference list layout (bullets dropped, hanging indent) | No | Live Preview, reading view, PDF |
 | Command `Renumber citations by first appearance` | No | Renumbers `[n]` in the text by first appearance and reorders the reference list to match; uncited entries move to the end |
 | Estimated PDF page count in the status bar | No | Yes; references are excluded, and the PDF export scale is taken into account |
+| Command `Check references against the library` | No | Lists references found in neither your paper's `.bib` nor your Zotero library, and ones whose year or first author differ |
+| Commands `Copy note as LaTeX` / `Copy note as a LaTeX document` | No | The note as LaTeX with BibTeX keys from your `.bib` or Zotero, captioned floats, theorem boxes, and `\cref` |
 
 The plugin lives in its own repository: [saint0721/srp-citations](https://github.com/saint0721/srp-citations).
 
