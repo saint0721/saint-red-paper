@@ -77,9 +77,12 @@ async function measure(tag) {
     const pdf = path.join(OUT, `${tag}-${key}.pdf`);
     await ev(`const f=app.vault.getAbstractFileByPath(${JSON.stringify(note)});window.__srpvLeaf=app.workspace.getLeaf('tab');await window.__srpvLeaf.openFile(f,{state:{mode:'preview'}});
       await new Promise(r=>setTimeout(r,1200));const d=require('electron').remote.dialog;window.__srpvSave=window.__srpvSave||d.showSaveDialog;
-      d.showSaveDialog=async()=>{d.showSaveDialog=window.__srpvSave;return {canceled:false,filePath:${JSON.stringify(pdf)}}};
-      app.commands.executeCommandById('workspace:export-pdf');await new Promise(r=>setTimeout(r,1500));
-      const b=document.querySelector('.modal-container .modal button.mod-cta');if(b)b.click();return !!b;`);
+      let called=false;d.showSaveDialog=async()=>{called=true;d.showSaveDialog=window.__srpvSave;return {canceled:false,filePath:${JSON.stringify(pdf)}}};
+      // other plugins may show their own dialog first (Writing Tracker's pre-export check): press each dialog's main
+      // button until the export asks where to save
+      app.commands.executeCommandById('workspace:export-pdf');let clicks=0;
+      for(let i=0;i<80&&!called;i++){await new Promise(r=>setTimeout(r,250));const b=document.querySelector('.modal-container .modal button.mod-cta');if(b){b.click();clicks++;}}
+      return clicks;`, 40000);
     const t0 = Date.now(); while (!fs.existsSync(pdf) && Date.now() - t0 < 60000) await sleep(500);
     await sleep(1500);
     await ev(`if(window.__srpvLeaf)window.__srpvLeaf.detach();const d=require('electron').remote.dialog;if(window.__srpvSave)d.showSaveDialog=window.__srpvSave;return 1;`);
