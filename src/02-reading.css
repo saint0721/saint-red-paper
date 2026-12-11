@@ -249,6 +249,15 @@ body,
   background: color-mix(in srgb, var(--srp-accent-strong) 26%, transparent);
 }
 
+/* Pencils: the edit-mode toggle in the note header and the pencil on property links take the red accent */
+.view-header .view-action .svg-icon:is(.lucide-edit-3, .lucide-pencil, .lucide-pencil-line),
+.metadata-link-flair .svg-icon {
+  color: var(--srp-accent-strong);
+}
+.view-header .view-action:hover .svg-icon:is(.lucide-edit-3, .lucide-pencil, .lucide-pencil-line) {
+  color: var(--srp-link-hover);
+}
+
 .markdown-rendered p,
 .markdown-rendered li,
 .markdown-rendered table,
@@ -363,72 +372,80 @@ body {
   border-radius: 999px;
 }
 
-.callout[data-callout="gen"] {
-  --callout-color: 18, 94, 160;
-  --callout-icon: lucide-sparkles;
-  background: rgba(18, 94, 160, 0.06);
-  border: 1px solid rgba(18, 94, 160, 0.14);
-}
-
-.callout[data-callout="commercial"] {
-  --callout-color: 184, 92, 0;
-  --callout-icon: lucide-radio;
-  background: rgba(184, 92, 0, 0.06);
-  border: 1px solid rgba(184, 92, 0, 0.14);
-}
-
-.callout[data-callout="baseline"] {
-  --callout-color: 94, 94, 94;
-  --callout-icon: lucide-minus-circle;
-  background: rgba(120, 120, 120, 0.06);
-  border: 1px solid rgba(120, 120, 120, 0.14);
-}
-
-.callout[data-callout="decision"] {
-  --callout-color: 22, 132, 80;
-  --callout-icon: lucide-check-circle-2;
-  background: rgba(22, 132, 80, 0.06);
-  border: 1px solid rgba(22, 132, 80, 0.14);
-}
-
+/* Callouts: every callout wears the paper frame of the theme, with red as the only accent. A faint wash, square
+   corners and a thin solid grey rule (the paper boxes below keep the dashed rule, so notes and argument parts stay
+   apart); the title is led by the callout's own icon in red, set in the body colour with a short red rule under it;
+   red list markers. Kinds differ by icon only; warnings, dangers and bugs add a red rule on the left. The paper
+   boxes, the figure placeholder and the summary below override this frame. */
 .callout {
+  background: rgba(0, 0, 0, 0.018);
+  border: 1px solid rgba(0, 0, 0, 0.16);
   border-radius: 0;
   box-shadow: none;
-  padding: 0.2rem 0.28rem;
+  mix-blend-mode: normal;
+  padding: 0.75rem 1rem 0.65rem;
   overflow: hidden;
 }
 
-.callout .callout-title {
-  align-items: center;
-  gap: 0.55rem;
-  padding: 0.45rem 0.7rem 0.5rem;
-  margin: -0.2rem -0.28rem 0.4rem;
-  background: rgba(var(--callout-color), 0.06);
-  border-bottom: 1px solid rgba(var(--callout-color), 0.10);
+.theme-dark .callout { background: rgba(255, 255, 255, 0.02); border-color: rgba(255, 255, 255, 0.18); }
+
+.callout:is([data-callout="warning"], [data-callout="caution"], [data-callout="attention"], [data-callout="danger"], [data-callout="error"], [data-callout="failure"], [data-callout="fail"], [data-callout="missing"], [data-callout="bug"]) {
+  border-left: 2px solid var(--srp-accent-strong);
 }
 
-.callout[data-callout="gen"] .callout-title,
-.callout[data-callout="commercial"] .callout-title,
-.callout[data-callout="baseline"] .callout-title,
-.callout[data-callout="decision"] .callout-title,
 .callout .callout-title {
+  position: relative;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0 0 0.4rem;
+  margin: 0 0 0.5rem;
+  background: none;
+  border-bottom: none;
+  color: var(--srp-accent-strong);
   font-weight: 700;
   letter-spacing: 0.01em;
 }
 
+.callout .callout-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 2.4em;
+  height: 2px;
+  background: var(--srp-accent-strong);
+}
+
+.callout.is-collapsed .callout-title { margin-bottom: 0; }
+
+.callout .callout-icon .svg-icon {
+  width: 0.95em;
+  height: 0.95em;
+  stroke-width: 2.25;
+}
+
 .callout .callout-title-inner {
-  color: var(--srp-text-strong);
+  color: var(--text-normal);
 }
 
 .callout .callout-content {
-  padding: 0.05rem 0.55rem 0.55rem;
+  padding: 0;
 }
 
-.callout[data-callout="gen"] .callout-content,
-.callout[data-callout="commercial"] .callout-content,
-.callout[data-callout="baseline"] .callout-content,
-.callout[data-callout="decision"] .callout-content {
-  line-height: 1.66;
+.callout .callout-content > :first-child { margin-top: 0; }
+.callout .callout-content > :last-child { margin-bottom: 0; }
+.callout .callout-content li::marker { color: var(--srp-accent-strong); }
+
+.callout:is([data-callout="quote"], [data-callout="cite"]) .callout-content { font-style: italic; color: var(--text-muted); }
+
+/* the figure placeholder and the summary have no rule under their title */
+.callout:is([data-callout="figure"], [data-callout="summary"], [data-callout="abstract"], [data-callout="tldr"]) .callout-title::after { content: none; }
+
+@media print {
+  .callout { -webkit-print-color-adjust: exact; print-color-adjust: exact; page-break-inside: avoid; }
+  .callout .callout-title { color: #cd2623; }
+  .callout .callout-title::after { background: #cd2623; }
+  .callout .callout-content li::marker { color: #cd2623; }
 }
 
 /* Figure placeholder: `> [!figure] caption` marks where a figure will go; a plain frame, not an accent block */
@@ -464,16 +481,49 @@ body {
 :root:not(#srp-i) .callout[data-callout="figure"] .callout-content :is(p, li) { color: var(--text-muted); text-align: center; }
 .callout[data-callout="figure"] .callout-content :is(p, li) { font-size: 1em; margin: 0.2em 0; }
 .theme-dark .callout[data-callout="figure"] { background: rgba(255, 255, 255, 0.02); }
+:root:not(#srp-i) .theme-dark .callout[data-callout="figure"] { border-color: rgba(255, 255, 255, 0.28); }
+
+/* Summary: `> [!summary]`, `> [!abstract]`, `> [!tldr]` read as a lead block, a faint wash with a red rule on the left
+   and a small red title; with Style Settings > Academic > paper-style abstract on, 10-academic.css takes over */
+body:not(.srp-paper-abstract) .callout:is([data-callout="summary"], [data-callout="abstract"], [data-callout="tldr"]) {
+  --callout-color: 120, 120, 120;
+  background: rgba(0, 0, 0, 0.018);
+  border: 0;
+  border-left: 2px solid var(--srp-accent-strong);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0.7rem 1rem 0.6rem;
+}
+body:not(.srp-paper-abstract) .callout:is([data-callout="summary"], [data-callout="abstract"], [data-callout="tldr"]) .callout-title {
+  background: none;
+  border-bottom: none;
+  margin: 0 0 0.3rem;
+  padding: 0;
+}
+body:not(.srp-paper-abstract) .callout:is([data-callout="summary"], [data-callout="abstract"], [data-callout="tldr"]) .callout-icon { display: none; }
+body:not(.srp-paper-abstract) .callout:is([data-callout="summary"], [data-callout="abstract"], [data-callout="tldr"]) .callout-title-inner {
+  color: var(--srp-accent-strong);
+  font-size: 0.88em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+body:not(.srp-paper-abstract) .callout:is([data-callout="summary"], [data-callout="abstract"], [data-callout="tldr"]) .callout-content { padding: 0; }
+body:not(.srp-paper-abstract) .callout:is([data-callout="summary"], [data-callout="abstract"], [data-callout="tldr"]) .callout-content > p { margin: 0 0 0.35em; }
+body.theme-dark:not(.srp-paper-abstract) .callout:is([data-callout="summary"], [data-callout="abstract"], [data-callout="tldr"]) { background: rgba(255, 255, 255, 0.025); }
+@media print {
+  body:not(.srp-paper-abstract) .callout:is([data-callout="summary"], [data-callout="abstract"], [data-callout="tldr"]) { border-left-color: #cd2623; page-break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body:not(.srp-paper-abstract) .callout:is([data-callout="summary"], [data-callout="abstract"], [data-callout="tldr"]) .callout-title-inner { color: #cd2623; }
+}
 
 /* Paper boxes (amsthm style): `> [!box]`, `> [!definition]`, `> [!hypothesis]`, `> [!rq]` (research question) share
    one frame, the sibling of the figure placeholder (faint wash, square corners, dashed grey rule). The plain box is
    unnumbered; the other kinds are numbered on their own (Definition 1, Hypothesis 1, Research Question 1; numbers set by SRP Citations as
    data-srp-number, labels in Style Settings). The title is led by one red square with a short red rule under it.
    `{#hyp:id}` on the title line lets the text cite the box as @hyp:id (cleveref style). */
-.callout[data-callout="box"] { --srp-env-label: var(--srp-box-label); }
-.callout[data-callout="definition"] { --srp-env-label: var(--srp-definition-label); }
-.callout[data-callout="hypothesis"] { --srp-env-label: var(--srp-hypothesis-label); }
-.callout[data-callout="rq"] { --srp-env-label: var(--srp-rq-label); }
+.callout[data-callout="box"] { --srp-env-label: var(--srp-box-label); --srp-env-mark: "\25A1"; }
+.callout[data-callout="definition"] { --srp-env-label: var(--srp-definition-label); --srp-env-mark: "\25A0"; }
+.callout[data-callout="hypothesis"] { --srp-env-label: var(--srp-hypothesis-label); --srp-env-mark: "\25C6"; }
+.callout[data-callout="rq"] { --srp-env-label: var(--srp-rq-label); --srp-env-mark: "?"; }
 .callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) {
   --callout-color: 120, 120, 120;
   --callout-icon: lucide-square;
@@ -493,9 +543,11 @@ body {
   gap: 0;
 }
 .callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) .callout-title::before {
-  content: "\25A0";
+  content: var(--srp-env-mark, "\25A0");
   color: var(--srp-accent-strong);
   font-size: 0.8em;
+  font-style: normal;
+  font-weight: 700;
   margin-right: 0.5em;
 }
 .callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) .callout-title::after {
@@ -538,6 +590,10 @@ body {
 .callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) .callout-content li { margin: 0.18em 0; padding-left: 0.1em; }
 .callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) .callout-content li::marker { color: var(--srp-accent-strong); }
 :root:not(#srp-i) .theme-dark .callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) { background: rgba(255, 255, 255, 0.02); border-color: rgba(255, 255, 255, 0.28); }
+/* a definition is settled, so its rule is solid; the box, hypothesis and research question stay dashed */
+:root:not(#srp-i) .callout[data-callout="definition"] { border-style: solid; border-color: rgba(0, 0, 0, 0.2); }
+:root:not(#srp-i) .theme-dark .callout[data-callout="definition"] { border-color: rgba(255, 255, 255, 0.2); }
+.callout[data-callout="rq"] .callout-title::before { font-size: 0.95em; }
 @media print {
   .callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) { page-break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) .callout-title::before { color: #cd2623; }
