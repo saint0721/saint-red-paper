@@ -159,7 +159,19 @@
     max-width: 100%;
   }
 
+  /* a table of four or more columns (marked by SRP Citations) and its caption run across both columns, as IEEE's
+     table* does; cells break only words that cannot fit */
+  :root:not(#srp-i) .markdown-preview-view.ieee :is(.srp-wide-table, .srp-wide-caption) {
+    column-span: all;
+  }
+
+  :root:not(#srp-i) .markdown-preview-view.ieee table.srp-wide-table {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
   :root:not(#srp-i) .markdown-preview-view.ieee :is(td, th) {
+    overflow-wrap: break-word;
     font-size: 8pt;
     line-height: 1.25;
     padding-top: 0.2em;

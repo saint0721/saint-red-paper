@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.1 - 2026-12-11
+
+- ieee format: tables of four or more columns (marked by SRP Citations 1.9.1) run across both columns with their caption, as IEEE's table* does; table cells break only words that cannot fit, so numbers stay whole. Checked by exporting three long real notes in the ieee format.
+
 ## 1.6.0 - 2026-12-11
 
 - Document formats for PDF, per note with `cssclasses`: `ieee` (the layout of an IEEE journal paper: two columns, Times 10pt, `I. INTRODUCTION` headings, `TABLE I` captions, page numbers top right) and `thesis` (a Korean thesis after Konkuk University's rules: Myeongjo 11pt at 190%, chapters 16pt centered, captions numbered per chapter). The theme's red accents and table rules stay. Screen layout is unchanged; captions show the format's numbering with SRP Citations 1.9.0.
