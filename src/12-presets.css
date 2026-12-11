@@ -69,7 +69,7 @@
     font-weight: 400;
     font-variant: small-caps;
     letter-spacing: 0.04em;
-    break-after: avoid;
+    page-break-after: avoid;
   }
 
   :root:not(#srp-i) .markdown-preview-view.ieee h2::before {
@@ -96,7 +96,7 @@
     font-size: 10pt;
     font-style: italic;
     font-weight: 400;
-    break-after: avoid;
+    page-break-after: avoid;
   }
 
   :root:not(#srp-i) .markdown-preview-view.ieee h3::before {

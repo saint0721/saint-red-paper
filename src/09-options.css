@@ -92,30 +92,25 @@
      is not enough in Obsidian's PDF export). A table longer than a page still breaks, with its header repeated. */
   body.srp-print-keep-together .markdown-preview-view :is(table, .table-wrapper, .el-table),
   body.srp-print-keep-together .markdown-preview-view :is(img, figure, .callout, blockquote, pre, .math-block, .mermaid) {
-    break-inside: avoid;
     page-break-inside: avoid;
   }
 
   /* a table of more than 30 rows, about a page (marked by SRP Citations), may break, header repeated, instead of leaving a page
      mostly blank; its caption still stays with its first rows */
   body.srp-print-keep-together .markdown-preview-view .srp-long-table {
-    break-inside: auto;
     page-break-inside: auto;
   }
 
   body.srp-print-keep-together .markdown-preview-view table.srp-long-table tr {
-    break-inside: avoid;
     page-break-inside: avoid;
   }
 
   /* captions stay with their table or figure: one above keeps to what follows, one below to what precedes */
   body.srp-print-keep-together .markdown-preview-view :is(p.srp-table-caption, .srp-caption-block, p.srp-figure-caption.is-above, .srp-figcap-block.is-above) {
-    break-after: avoid;
     page-break-after: avoid;
   }
 
   body.srp-print-keep-together .markdown-preview-view :is(p.srp-figure-caption.is-below, .srp-figcap-block.is-below) {
-    break-before: avoid;
     page-break-before: avoid;
   }
 

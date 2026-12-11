@@ -2,7 +2,7 @@
    same treatment (checked at 400px, 2026-12-11). Selectors repeat the rules they override; coming later, they win. */
 
 /* Display equations stay inside the column and scroll sideways when wider than it (all widths) */
-:is(.markdown-preview-view, .markdown-rendered, .markdown-source-view.mod-cm6) .math-block mjx-container[display="true"] {
+:is(.markdown-preview-view, .markdown-rendered, .markdown-source-view.mod-cm6) .math-block .MathJax[display="true"] {
   max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;

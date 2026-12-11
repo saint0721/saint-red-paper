@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.2 - 2026-12-11
+
+- Community review: page breaks use `page-break-*` only, and the display-equation rule selects MathJax by its class instead of the `mjx-container` element. No change in rendering (visual check against 1.6.1: no differences).
+
 ## 1.6.1 - 2026-12-11
 
 - ieee format: tables of four or more columns (marked by SRP Citations 1.9.1) run across both columns with their caption, as IEEE's table* does; table cells break only words that cannot fit, so numbers stay whole. Checked by exporting three long real notes in the ieee format.
