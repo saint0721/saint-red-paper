@@ -113,3 +113,21 @@
   text-decoration: none;
 }
 
+
+/* PDF export: page numbers (Style Settings > PDF export). A named page, because @page cannot be scoped to a body
+   class; the number sits in the bottom margin, so the export dialog's margin must not be None. */
+
+@media print {
+  body.srp-print-page-numbers .print {
+    page: srp-numbered;
+  }
+}
+
+@page srp-numbered {
+  @bottom-center {
+    content: counter(page) " / " counter(pages);
+    font-family: "SRP Latin", "SUIT", sans-serif;
+    font-size: 8.5pt;
+    color: #8a7c79;
+  }
+}

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0 - 2026-12-11
+
+- Page numbers in PDF (Style Settings > PDF export, off by default): `page / pages` at the bottom of each page. It uses a named page, so the setting can switch it, which a plain `@page` rule cannot. The export dialog's margin must not be None.
+- Equation label setting (Style Settings > Academic) for SRP Citations 1.4.0, which numbers labelled display equations and reads `@eq:name` as `Eq. (1)`.
+
 ## 1.2.2 - 2026-12-11
 
 - Fixed callout colors on Obsidian 1.13 and later, where `--callout-color` holds a full color instead of a bare RGB triplet: callouts no longer lose their title band and icon color. The theme now draws every callout's colors itself, and its remaining `--callout-color` values are full colors (`rgb(...)`). Reported by @saberzero1 (#2).

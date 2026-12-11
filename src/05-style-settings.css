@@ -158,6 +158,12 @@ settings:
     type: class-toggle
     default: true
   -
+    id: srp-print-page-numbers
+    title: Page numbers in PDF
+    description: Prints "page / pages" at the bottom of each page. Needs a PDF margin other than None in the export dialog.
+    type: class-toggle
+    default: false
+  -
     id: srp-academic
     title: Academic
     type: heading
@@ -220,6 +226,13 @@ settings:
     description: Label before the number of a `> [!rq]` box (Research Question 1, 연구질문 1).
     type: variable-text
     default: Research Question
+    quotes: true
+  -
+    id: srp-equation-label
+    title: Equation label
+    description: Label before an equation number in a cross-reference, `@eq:name` (Eq. (1), 식 (1)). The equation itself shows (1).
+    type: variable-text
+    default: Eq.
     quotes: true
   -
     id: srp-reference-list

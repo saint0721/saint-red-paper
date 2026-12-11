@@ -82,6 +82,20 @@ Body text under an H3.
 
 [^1]: A footnote.
 
+## Equations
+
+A labelled equation is numbered; an unlabelled one is not.
+
+$$
+E = mc^2 % {#eq:energy}
+$$
+
+$$
+a + b = c
+$$
+
+As @eq:energy shows.
+
 ---
 
 ## References
