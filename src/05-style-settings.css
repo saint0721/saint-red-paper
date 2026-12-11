@@ -241,6 +241,12 @@ settings:
     type: class-toggle
     default: true
   -
+    id: srp-korean-serif
+    title: Serif Korean text
+    description: Korean text in a Myeongjo (serif) face to match the Latin serif, in notes and PDF. Uses the first installed of Noto Serif KR, Nanum Myeongjo, AppleMyungjo, Batang, else the system serif face.
+    type: class-toggle
+    default: false
+  -
     id: srp-korean-wrap
     title: Break Korean lines between words
     description: Korean and other CJK text breaks only between words, so a word is never split across lines.

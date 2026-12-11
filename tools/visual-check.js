@@ -3,7 +3,7 @@
 // Visual regression check for Saint Red Paper, run against a live Obsidian (desktop, with its CLI enabled and
 // SRP Citations installed in the vault).
 //
-//   node tools/visual-check.js [--base REF] [--vault PATH] [--out DIR] [--keep]
+//   node tools/visual-check.js [--base REF] [--vault PATH] [--out DIR] [--keep] [--dark]
 //
 // Builds theme.css from src/, then lays out the notes in tests/visual/ with the theme at REF (default: the latest
 // tag) and with the working copy, in reading view, Live Preview, and Obsidian's own PDF export, and reports what
@@ -33,7 +33,8 @@ let seq = 0;
 async function ev(body, wait = 30000) {
   const file = path.join(OUT, `ev-${++seq}.json`);
   const code = `(async()=>{let r;try{r=await (async()=>{${body}})();}catch(e){r={error:String(e&&e.stack||e)}}require('fs').writeFileSync(${JSON.stringify(file)},JSON.stringify(r===undefined?null:r));return 'ok'})()`;
-  try { execFileSync(OBSIDIAN, ['eval', 'code=' + code], { timeout: 40000, stdio: 'ignore' }); } catch (e) { /* the file decides */ }
+  // name the vault: with more than one vault open, the CLI would otherwise talk to the last one focused
+  try { execFileSync(OBSIDIAN, ['vault=' + path.basename(VAULT), 'eval', 'code=' + code], { timeout: 40000, stdio: 'ignore' }); } catch (e) { /* the file decides */ }
   const t0 = Date.now();
   while (Date.now() - t0 < wait) { if (fs.existsSync(file)) { const r = JSON.parse(fs.readFileSync(file, 'utf8')); if (r && r.error) throw new Error(r.error); return r; } await sleep(250); }
   throw new Error('Obsidian did not answer: ' + body.slice(0, 80));
@@ -119,7 +120,7 @@ function compareStyles(a, b) {
   sh('./build.sh', []);
   const baseCss = sh('git', ['show', `${base}:theme.css`]), curCss = fs.readFileSync(path.join(REPO, 'theme.css'), 'utf8');
   const original = fs.readFileSync(THEME, 'utf8');
-  console.log(`visual check: ${base} vs working copy · vault ${VAULT} · out ${OUT}`);
+  console.log(`visual check: ${base} vs working copy${args.includes('--dark') ? ' (dark)' : ''} · vault ${VAULT} · out ${OUT}`);
   let A, B, failed = false, active = null;
   try {
     // the notes, as temporary copies in the vault
@@ -127,10 +128,13 @@ function compareStyles(a, b) {
     for (const f of fs.readdirSync(path.join(REPO, 'tests', 'visual'))) fs.copyFileSync(path.join(REPO, 'tests', 'visual', f), path.join(VAULT, TMP, f));
     await sleep(1500);
     active = await ev(`window.__srpvActive=app.workspace.activeLeaf;return app.workspace.getActiveFile()&&app.workspace.getActiveFile().path;`);
+    // --dark: reading view and Live Preview in the dark scheme (PDF export prints light either way); put back at the end
+    if (args.includes('--dark')) await ev(`window.__srpvScheme=app.vault.getConfig('theme');app.changeTheme('obsidian');await new Promise(r=>setTimeout(r,800));return 1;`);
     await useTheme(baseCss); A = await measure('base');
     await useTheme(curCss); B = await measure('cur');
   } catch (e) { failed = true; console.error(e.message); }
   finally {
+    if (args.includes('--dark')) await ev(`if(window.__srpvScheme)app.changeTheme(window.__srpvScheme);return 1;`).catch(() => {});
     await useTheme(original).catch(() => {});
     if (!args.includes('--keep')) fs.rmSync(path.join(VAULT, TMP), { recursive: true, force: true });
     await ev(`const d=require('electron').remote.dialog;if(window.__srpvSave)d.showSaveDialog=window.__srpvSave;

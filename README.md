@@ -11,7 +11,7 @@
 
 </div>
 
-![A research note in Saint Red Paper: title, overview table, abstract, a numbered hypothesis box](assets/main-light.png)
+![A research note in Saint Red Paper: title, overview table, abstract, a section with citations, and a numbered definition box](assets/main-light.png)
 
 ## Written by AI, read by people
 
@@ -27,11 +27,11 @@ Saint Red Paper is built for that reader. Every choice in the theme asks one que
 
 | Dark mode | Figures, captions, and boxes |
 | :---: | :---: |
-| ![The same note in dark mode](assets/main-dark.png) | ![A captioned table, a figure with its caption, and a research question box](assets/figures-light.png) |
+| ![The same note in the dark scheme](assets/main-dark.png) | ![A numbered equation with Eq. (1) and Definition 1 as cross-references, then a captioned table](assets/figures-light.png) |
 
 ### PDF export
 
-![Two PDF pages exported from Obsidian: centered title with date, numbered sections, captioned table and figure, numbered boxes](assets/pdf-export.png)
+![Two PDF pages exported from Obsidian: centered title with date, numbered sections, numbered boxes, a numbered equation, captioned table and figure, and page numbers](assets/pdf-export.png)
 
 ## Quick install
 
@@ -84,6 +84,7 @@ Turn the paper options on in `Settings -> Style Settings -> Saint Red Paper`. Al
 | Links and Tags | Link color preset | `Theme red` or `Academic blue` for links and citation numbers | Theme red |
 | Tables | Table style | `Paper`, `IEEE` (rules above and below the header and after the last row, width fits the content), or `Booktabs` (heavy top and bottom rules, a light rule under the header, no rules between rows). One note can opt in with `cssclasses: [booktabs]` | Paper |
 | PDF export | Keep blocks together in PDF | Headings never sit alone at the bottom of a page; short tables, figures, callouts, and code stay on one page; long tables repeat their header | On |
+| Academic | Serif Korean text | Korean text in a Myeongjo (serif) face installed on your computer (Noto Serif KR, Nanum Myeongjo, AppleMyungjo, or Batang), to match the Latin serif | Off |
 | Academic | Break Korean lines between words | Korean text wraps between words, so a word is never split across lines | On |
 | Academic | Justify body text | Paragraphs and list items align to both edges | Off |
 | Academic | Smaller table text | Table text one step smaller than body text | Off |
@@ -225,7 +226,7 @@ The theme hides the `<hr>` text and renders that row as a red horizontal divider
 
 ## For contributors
 
-`theme.css` is built from the readable modules in `src/` (`01-base.css` … `10-academic.css`) and minified by `tools/minify.py` (comments and extra whitespace go; the Style Settings block stays). Edit the modules, run `./build.sh`, and commit both; `./build.sh --check` fails when `theme.css` is out of date. Before a release, run `node tools/visual-check.js` with Obsidian open: it lays out the notes in `tests/visual/` with the latest release and with your working copy, in reading view, Live Preview, and PDF, and lists every difference.
+`theme.css` is built from the readable modules in `src/` (`01-base.css` … `10-academic.css`) and minified by `tools/minify.py` (comments and extra whitespace go; the Style Settings block stays). Edit the modules, run `./build.sh`, and commit both; `./build.sh --check` fails when `theme.css` is out of date. Before a release, run `node tools/visual-check.js` with Obsidian open: it lays out the notes in `tests/visual/` with the latest release and with your working copy, in reading view, Live Preview, and PDF, and lists every difference; add `--dark` to check reading view and Live Preview in the dark scheme.
 
 ## Included files
 

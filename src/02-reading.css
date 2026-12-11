@@ -89,6 +89,14 @@ body,
   --code-styler-inline-colour-active: #cd2623;
 }
 
+/* Serif Korean text (Style Settings > Academic): a Myeongjo face installed on the computer, as the Latin text uses
+   Times New Roman; nothing is bundled. The first of these that is installed is used. */
+body.srp-korean-serif,
+body.srp-korean-serif :is(.markdown-source-view.mod-cm6 .cm-scroller, .markdown-preview-view, .markdown-rendered) {
+  --srp-font-note: "SRP Latin", "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", "Batang", serif;
+  --srp-font-heading: "SRP Latin", "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", "Batang", serif;
+}
+
 .theme-dark,
 .theme-dark .markdown-source-view.mod-cm6 .cm-scroller,
 .theme-dark .markdown-preview-view,

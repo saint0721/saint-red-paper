@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.0 - 2026-12-11
+
+- Serif Korean text (Style Settings > Academic, off by default): Korean text in a Myeongjo face installed on the computer (Noto Serif KR, Nanum Myeongjo, AppleMyungjo, or Batang), to match the Latin serif, in notes and PDF. Nothing is bundled.
+- New README and Community screenshots: the current callouts and box marks, equation numbers, the dark scheme, and a PDF with page numbers.
+- tools/visual-check.js: `--dark` checks reading view and Live Preview in the dark scheme; the tool names the vault, so another open vault is never touched.
+
 ## 1.3.3 - 2026-12-11
 
 - PDF: a table longer than about a page (more than 30 rows, marked by SRP Citations 1.8.0) starts where it is and breaks with its header repeated, instead of moving to a new page and leaving most of the page before it blank. Shorter tables still move whole to the next page with their caption.
