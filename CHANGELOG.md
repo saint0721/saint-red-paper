@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.1 - 2026-12-11
+
+- The phone rules key on the window width (600px or less) instead of Obsidian's phone class, so a narrow desktop window gets them too.
+- tools/visual-check.js `--phone`: compares reading view and Live Preview in a 400px window and lists anything wider than the screen that nothing scrolls; it now also prints how many elements each view measured.
+
 ## 1.5.0 - 2026-12-11
 
 - Phones (checked at 400px in Obsidian's mobile emulation): wide tables keep whole words and scroll sideways instead of breaking words inside narrow columns; display equations stay in the column and scroll sideways, with an equation number kept clear of the formula; justified text is set left-aligned.

@@ -3,7 +3,7 @@
 // Visual regression check for Saint Red Paper, run against a live Obsidian (desktop, with its CLI enabled and
 // SRP Citations installed in the vault).
 //
-//   node tools/visual-check.js [--base REF] [--vault PATH] [--out DIR] [--keep] [--dark]
+//   node tools/visual-check.js [--base REF] [--vault PATH] [--out DIR] [--keep] [--dark] [--phone]
 //
 // Builds theme.css from src/, then lays out the notes in tests/visual/ with the theme at REF (default: the latest
 // tag) and with the working copy, in reading view, Live Preview, and Obsidian's own PDF export, and reports what
@@ -48,32 +48,56 @@ const FP = `const P=${JSON.stringify(PROPS)};const one=(x)=>{const cs=getCompute
 // (a section of reading view, a line of Live Preview) is measured the first time it shows, then put back in order.
 // (An earlier version stretched the scroller's ancestors, which are shared by the whole workspace: never do that.)
 
+// --phone: reading view and Live Preview in a 400px popout window (the theme's narrow-screen rules key on width; the
+// user's own window is not switched to mobile, which would reload it); no PDF. Anything wider than the screen that is not
+// inside a scrolling box is listed as overflow.
+const PHONE = args.includes('--phone');
+const OPEN = PHONE
+  ? `const leaf=app.workspace.openPopoutLeaf({size:{width:400,height:820}});await new Promise(r=>setTimeout(r,1500));`
+  : `const leaf=app.workspace.getLeaf('tab');`;
+const PHONE_SIZE = PHONE
+  ? `{const w=leaf.view.containerEl.win;const {BrowserWindow}=require('electron').remote,me=require('electron').remote.getCurrentWindow().id;
+     const bw=BrowserWindow.getAllWindows().find(b=>b.id!==me&&b.webContents.getURL()===w.location.href)||BrowserWindow.getAllWindows().find(b=>b.id!==me);
+     if(bw){bw.setMinimumSize(320,400);bw.setContentSize(400,820);bw.webContents.setBackgroundThrottling(false);bw.showInactive();}await new Promise(r=>setTimeout(r,1500));
+     // a popout in the background does not lay out reading view sections by itself
+     if(leaf.view.getMode()==='preview'){leaf.view.previewMode.rerender(true);await new Promise(r=>setTimeout(r,1500));}}`
+  : '';
+// elements that stick out past the right edge of the view and are not inside a box that scrolls or clips them
+const OVER = `const over=(sc)=>{const R=sc.getBoundingClientRect().right,res=[];for(const e of sc.querySelectorAll('*')){const r=e.getBoundingClientRect();if(!r.width||r.right<=R+1)continue;
+  let held=false;for(let a=e.parentElement;a&&a!==sc;a=a.parentElement){if(getComputedStyle(a).overflowX!=='visible'&&a.getBoundingClientRect().right<=R+1){held=true;break;}}
+  if(!held)res.push(e.tagName+'.'+[...e.classList].slice(0,2).join('.')+' +'+Math.round(r.right-R)+'px "'+(e.textContent||'').trim().slice(0,30)+'"');}return res;};`;
+
 async function measure(tag) {
   const out = {};
   for (const name of fs.readdirSync(path.join(REPO, 'tests', 'visual')).filter((f) => f.endsWith('.md'))) {
     const note = `${TMP}/${name}`, key = name.replace(/\.md$/, '');
     // reading view: scroll through so every section is rendered, then measure from the top
-    out[`read-${key}`] = await ev(`${FP}
-      const leaf=app.workspace.getLeaf('tab');await leaf.setViewState({type:'markdown',state:{file:${JSON.stringify(note)},mode:'preview'}});
-      await new Promise(r=>setTimeout(r,1500));const sc=leaf.view.containerEl.querySelector('.markdown-preview-view'),seen=new Map();
+    out[`read-${key}`] = await ev(`${FP}${OVER}
+      ${OPEN}await leaf.setViewState({type:'markdown',state:{file:${JSON.stringify(note)},mode:'preview'}});${PHONE_SIZE}
+      await new Promise(r=>setTimeout(r,1500));const sc=leaf.view.containerEl.querySelector('.markdown-preview-view'),seen=new Map(),ov=new Set();
       // a first pass renders every section (and lets SRP Citations mark it); the second pass measures
       for(let y=0;y<=sc.scrollHeight+400;y+=350){sc.scrollTop=y;await new Promise(r=>setTimeout(r,250));}
       sc.scrollTop=0;await new Promise(r=>setTimeout(r,800));
       for(let y=0;y<=sc.scrollHeight+400;y+=350){sc.scrollTop=y;await new Promise(r=>setTimeout(r,300));
         const blocks=[...sc.querySelectorAll('.markdown-preview-sizer > div')];
-        blocks.forEach((d,k)=>{if(!d.childElementCount)return;const key=String(k).padStart(5,'0');if(!seen.has(key))seen.set(key,[d,...d.querySelectorAll('*')].map(one));});}
+        blocks.forEach((d,k)=>{if(!d.childElementCount)return;const key=String(k).padStart(5,'0');if(!seen.has(key))seen.set(key,[d,...d.querySelectorAll('*')].map(one));});
+        over(sc).forEach((x)=>ov.add(x));}
+      window.__srpvOver=window.__srpvOver||{};window.__srpvOver[${JSON.stringify(tag + '-read-')}+${JSON.stringify(key)}]=[...ov];
       const r=[...seen.keys()].sort().flatMap((k)=>seen.get(k));leaf.detach();return r;`, 90000);
     // Live Preview (a temporary copy, so nothing real can be typed into)
-    out[`live-${key}`] = await ev(`${FP}
-      const leaf=app.workspace.getLeaf('tab');await leaf.setViewState({type:'markdown',state:{file:${JSON.stringify(note)},mode:'source',source:false}});
-      await new Promise(r=>setTimeout(r,1500));const cm=leaf.view.editor.cm,sc=cm.scrollDOM,seen=new Map();
+    out[`live-${key}`] = await ev(`${FP}${OVER}
+      ${OPEN}await leaf.setViewState({type:'markdown',state:{file:${JSON.stringify(note)},mode:'source',source:false}});${PHONE_SIZE}
+      await new Promise(r=>setTimeout(r,1500));const cm=leaf.view.editor.cm,sc=cm.scrollDOM,seen=new Map(),ov=new Set();
       for(let y=0;y<=sc.scrollHeight+400;y+=350){sc.scrollTop=y;await new Promise(r=>setTimeout(r,200));}
       sc.scrollTop=0;await new Promise(r=>setTimeout(r,800));
       // the editor draws only what is on screen: scroll through and keep each line (by its line number) the first time it shows
       for(let y=0;y<=sc.scrollHeight+400;y+=350){sc.scrollTop=y;await new Promise(r=>setTimeout(r,300));
         for(const ln of cm.contentDOM.children){let no;try{no=cm.state.doc.lineAt(cm.posAtDOM(ln)).number}catch(e){continue}
-          const k=String(no).padStart(6,'0')+':'+ln.className.split(' ').sort().join('.');if(!seen.has(k))seen.set(k,[ln,...ln.querySelectorAll('*')].map(one));}}
+          const k=String(no).padStart(6,'0')+':'+ln.className.split(' ').sort().join('.');if(!seen.has(k))seen.set(k,[ln,...ln.querySelectorAll('*')].map(one));}
+        over(sc).forEach((x)=>ov.add(x));}
+      window.__srpvOver=window.__srpvOver||{};window.__srpvOver[${JSON.stringify(tag + '-live-')}+${JSON.stringify(key)}]=[...ov];
       const r=[...seen.keys()].sort().flatMap((k)=>seen.get(k));leaf.detach();return r;`, 90000);
+    if (PHONE) continue;
     // PDF through Obsidian's own export (the save dialog answers once, then is put back)
     const pdf = path.join(OUT, `${tag}-${key}.pdf`);
     await ev(`const f=app.vault.getAbstractFileByPath(${JSON.stringify(note)});window.__srpvLeaf=app.workspace.getLeaf('tab');await window.__srpvLeaf.openFile(f,{state:{mode:'preview'}});
@@ -120,8 +144,8 @@ function compareStyles(a, b) {
   sh('./build.sh', []);
   const baseCss = sh('git', ['show', `${base}:theme.css`]), curCss = fs.readFileSync(path.join(REPO, 'theme.css'), 'utf8');
   const original = fs.readFileSync(THEME, 'utf8');
-  console.log(`visual check: ${base} vs working copy${args.includes('--dark') ? ' (dark)' : ''} · vault ${VAULT} · out ${OUT}`);
-  let A, B, failed = false, active = null;
+  console.log(`visual check: ${base} vs working copy${args.includes('--dark') ? ' (dark)' : ''}${PHONE ? ' (phone, 400px)' : ''} · vault ${VAULT} · out ${OUT}`);
+  let A, B, failed = false, active = null, OVERFLOW = {};
   try {
     // the notes, as temporary copies in the vault
     fs.mkdirSync(path.join(VAULT, TMP), { recursive: true });
@@ -132,6 +156,7 @@ function compareStyles(a, b) {
     if (args.includes('--dark')) await ev(`window.__srpvScheme=app.vault.getConfig('theme');app.changeTheme('obsidian');await new Promise(r=>setTimeout(r,800));return 1;`);
     await useTheme(baseCss); A = await measure('base');
     await useTheme(curCss); B = await measure('cur');
+    OVERFLOW = await ev(`const o=window.__srpvOver||{};window.__srpvOver={};return o;`);
   } catch (e) { failed = true; console.error(e.message); }
   finally {
     if (args.includes('--dark')) await ev(`if(window.__srpvScheme)app.changeTheme(window.__srpvScheme);return 1;`).catch(() => {});
@@ -146,6 +171,8 @@ function compareStyles(a, b) {
   if (lay && Math.abs(lay.h - lay.win) > 80) console.log(`WARNING: the workspace is ${lay.h}px tall in a ${lay.win}px window; something left a style behind`);
   if (failed || !A || !B) process.exit(2);
   let changed = 0;
+  // how much each view measured, so that "no differences" cannot hide a view that measured nothing
+  console.log(Object.keys(A).filter((k) => !k.startsWith('pdf-')).map((k) => `${k} ${(A[k] || []).length}/${(B[k] || []).length} elements`).join(' · '));
   for (const k of Object.keys(A)) {
     if (k.startsWith('pdf-')) {
       const pa = A[k] || [], pb = B[k] || [];
@@ -161,7 +188,14 @@ function compareStyles(a, b) {
     const rows = compareStyles(A[k], B[k]);
     if (rows.length) { changed++; console.log(`\n${k}: ${rows.length} difference${rows.length > 1 ? 's' : ''}`); console.log(rows.slice(0, 25).join('\n')); if (rows.length > 25) console.log(`  … ${rows.length - 25} more`); }
   }
-  console.log(changed ? `\n${changed} view${changed > 1 ? 's' : ''} differ from ${base}` : `\nno differences from ${base}`);
+  // overflow with the working copy: content wider than the view that nothing scrolls or clips
+  for (const [k, list] of Object.entries(OVERFLOW || {})) {
+    if (!k.startsWith('cur-') || !list.length) continue;
+    changed++;
+    console.log(`\n${k.replace(/^cur-/, '')}${PHONE ? ' (phone)' : ''}: ${list.length} element${list.length > 1 ? 's' : ''} wider than the view`);
+    console.log(list.slice(0, 15).map((x) => '  ' + x).join('\n'));
+  }
+  console.log(changed ? `\n${changed} view${changed > 1 ? 's' : ''} differ from ${base} or overflow` : `\nno differences from ${base}${PHONE ? ' (phone)' : ''}, no overflow`);
   console.log(`active note left as ${active}`);
   process.exit(changed ? 1 : 0);
 })();

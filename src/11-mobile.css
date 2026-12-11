@@ -1,29 +1,32 @@
-/* Phones and narrow panes (Obsidian sets body.is-phone; checked at 400px in mobile emulation, 2026-12-11) */
+/* Phones and narrow panes: by window width rather than Obsidian's phone class, so a narrow desktop window gets the
+   same treatment (checked at 400px, 2026-12-11). Selectors repeat the rules they override; coming later, they win. */
 
-/* Display equations stay inside the column and scroll sideways when wider than it (all widths); a numbered
-   equation keeps its number (SRP Citations) clear of the formula. */
+/* Display equations stay inside the column and scroll sideways when wider than it (all widths) */
 :is(.markdown-preview-view, .markdown-rendered, .markdown-source-view.mod-cm6) .math-block mjx-container[display="true"] {
   max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
 }
 
-body.is-phone .math-block[data-srp-eq] {
-  padding-inline: 0 2.4em;
-}
+@media (max-width: 600px) {
+  /* a numbered equation (SRP Citations) keeps its number clear of the formula */
+  body .math-block[data-srp-eq] {
+    padding-inline: 0 2.4em;
+  }
 
-/* Tables keep whole words and scroll sideways instead of squeezing columns until words break inside */
-body.is-phone.srp-korean-wrap :is(.markdown-preview-view, .markdown-rendered, .markdown-source-view.mod-cm6) :is(td, th) {
-  overflow-wrap: break-word;
-}
+  /* tables keep whole words and scroll sideways instead of squeezing columns until words break inside */
+  body.srp-korean-wrap :is(.markdown-preview-view, .markdown-rendered, .markdown-source-view.mod-cm6) :is(td, th) {
+    overflow-wrap: break-word;
+  }
 
-body.is-phone :is(.markdown-preview-view, .markdown-rendered) :is(.el-table, .table-wrapper) {
-  overflow-x: auto;
-}
+  :is(.markdown-preview-view, .markdown-rendered) :is(.el-table, .table-wrapper) {
+    overflow-x: auto;
+  }
 
-/* Justified text leaves wide gaps in a phone-width column: align left there */
-body.is-phone.srp-justify :is(.markdown-preview-view, .markdown-rendered) :is(p, li),
-body.is-phone.srp-justify :is(.markdown-preview-view, .markdown-rendered) :is(td, th) :is(p, li),
-body.is-phone.srp-justify .markdown-source-view.mod-cm6.is-live-preview .cm-content > .cm-line:not(.HyperMD-header):not(.HyperMD-codeblock):not(.HyperMD-table-row) {
-  text-align: left;
+  /* justified text leaves wide gaps in a narrow column: align left */
+  body.srp-justify :is(.markdown-preview-view, .markdown-rendered) :is(p, li),
+  body.srp-justify :is(.markdown-preview-view, .markdown-rendered) :is(td, th) :is(p, li),
+  body.srp-justify .markdown-source-view.mod-cm6.is-live-preview .cm-content > .cm-line:not(.HyperMD-header):not(.HyperMD-codeblock):not(.HyperMD-table-row) {
+    text-align: left;
+  }
 }
