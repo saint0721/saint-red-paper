@@ -1,0 +1,38 @@
+# On every push and pull request: theme.css must be what src/ builds, the version must be listed in versions.json,
+# and the source must avoid what the Community review flags (!important, :has). The size is reported, not enforced
+# (the directory's size warning is acceptable).
+name: Check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: theme.css matches src/
+        run: ./build.sh --check
+
+      - name: manifest version listed in versions.json
+        run: |
+          v=$(python3 -c "import json;print(json.load(open('manifest.json'))['version'])")
+          python3 -c "import json,sys;sys.exit(0 if '$v' in json.load(open('versions.json')) else 1)" || { echo "versions.json has no $v"; exit 1; }
+
+      - name: no !important, no :has
+        # in the built theme.css, where comments (which may mention them) are gone
+        run: |
+          if grep -o '.\{0,60\}!important' theme.css; then echo "remove !important (raise specificity instead)"; exit 1; fi
+          if grep -o '.\{0,60\}:has(' theme.css; then echo "remove :has (the plugin can mark elements instead)"; exit 1; fi
+
+      - name: size
+        run: |
+          kb=$(( $(wc -c < theme.css) / 1024 ))
+          echo "theme.css: ${kb} KB"
+          echo "### theme.css: ${kb} KB" >> "$GITHUB_STEP_SUMMARY"
