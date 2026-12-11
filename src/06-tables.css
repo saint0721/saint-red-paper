@@ -121,3 +121,34 @@
   opacity: 0.7;
 }
 
+
+/* Bases table views (Obsidian core, drawn with divs, not <table>): the same paper look as note tables, through
+   Bases' own variables where it has them. No column lines, the note font, a heavy rule above the header, a light one
+   under it and between rows, and a heavy rule under the last row. */
+.bases-view {
+  --bases-table-column-border-width: 0;
+  --bases-table-border-color: var(--srp-markdown-table-rule);
+  --bases-table-header-color: var(--srp-text-strong);
+  --bases-table-header-weight: 700;
+  --bases-table-header-icon-display: none;
+  --bases-table-container-border-radius: 0;
+  --bases-table-row-height: 34px;
+}
+
+.bases-view :is(.bases-table-header-name, .bases-td, .bases-metadata-value, .bases-rendered-value, .bases-table-cell input, .metadata-input-longtext) {
+  font-family: var(--srp-font-note);
+}
+
+.bases-view .bases-thead {
+  border-top: 2px solid var(--srp-markdown-table-header-rule);
+  border-bottom: 1px solid var(--srp-markdown-table-header-rule);
+  box-shadow: none;
+}
+
+.bases-view .bases-tbody .bases-tr:first-child {
+  box-shadow: none;
+}
+
+.bases-view .bases-tbody .bases-tr:last-child {
+  border-bottom: 2px solid var(--srp-markdown-table-header-rule);
+}

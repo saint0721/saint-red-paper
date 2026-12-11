@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.5.0 - 2026-12-11
+
+- Phones (checked at 400px in Obsidian's mobile emulation): wide tables keep whole words and scroll sideways instead of breaking words inside narrow columns; display equations stay in the column and scroll sideways, with an equation number kept clear of the formula; justified text is set left-aligned.
+- Bases table views get the paper table look: the note font, no column lines, a heavy rule above the header and under the last row, light rules between rows.
+- Live Preview code blocks keep the monospace font and line height (they took the note font before).
+- The footnote's return arrow and the blue and aqua syntax colors in light-mode code blocks meet WCAG AA contrast.
+- tools/contrast-check.js: lists any text below WCAG AA contrast in the light and dark schemes (all theme text passes); text styled by Code Styler is listed apart.
+
 ## 1.4.0 - 2026-12-11
 
 - Serif Korean text (Style Settings > Academic, off by default): Korean text in a Myeongjo face installed on the computer (Noto Serif KR, Nanum Myeongjo, AppleMyungjo, or Batang), to match the Latin serif, in notes and PDF. Nothing is bundled.

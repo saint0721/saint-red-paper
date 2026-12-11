@@ -1,0 +1,29 @@
+/* Phones and narrow panes (Obsidian sets body.is-phone; checked at 400px in mobile emulation, 2026-12-11) */
+
+/* Display equations stay inside the column and scroll sideways when wider than it (all widths); a numbered
+   equation keeps its number (SRP Citations) clear of the formula. */
+:is(.markdown-preview-view, .markdown-rendered, .markdown-source-view.mod-cm6) .math-block mjx-container[display="true"] {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+body.is-phone .math-block[data-srp-eq] {
+  padding-inline: 0 2.4em;
+}
+
+/* Tables keep whole words and scroll sideways instead of squeezing columns until words break inside */
+body.is-phone.srp-korean-wrap :is(.markdown-preview-view, .markdown-rendered, .markdown-source-view.mod-cm6) :is(td, th) {
+  overflow-wrap: break-word;
+}
+
+body.is-phone :is(.markdown-preview-view, .markdown-rendered) :is(.el-table, .table-wrapper) {
+  overflow-x: auto;
+}
+
+/* Justified text leaves wide gaps in a phone-width column: align left there */
+body.is-phone.srp-justify :is(.markdown-preview-view, .markdown-rendered) :is(p, li),
+body.is-phone.srp-justify :is(.markdown-preview-view, .markdown-rendered) :is(td, th) :is(p, li),
+body.is-phone.srp-justify .markdown-source-view.mod-cm6.is-live-preview .cm-content > .cm-line:not(.HyperMD-header):not(.HyperMD-codeblock):not(.HyperMD-table-row) {
+  text-align: left;
+}

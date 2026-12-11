@@ -271,7 +271,7 @@ body.srp-korean-serif :is(.markdown-source-view.mod-cm6 .cm-scroller, .markdown-
 .markdown-rendered li,
 .markdown-rendered table,
 .markdown-rendered blockquote,
-.markdown-source-view.mod-cm6 .cm-line {
+.markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-codeblock) {
   font-family: var(--srp-font-note);
   line-height: 2;
   letter-spacing: 0.009em;
@@ -750,4 +750,9 @@ body .math-block[data-srp-eq]::after {
   color: var(--srp-text-strong);
   font-style: normal;
   font-variant-numeric: lining-nums;
+}
+
+/* The footnote's return arrow reads at WCAG AA (Obsidian's faint text is 3.2:1 on white; the muted ink is about 5:1) */
+.markdown-rendered .footnote-backref {
+  color: var(--text-muted);
 }

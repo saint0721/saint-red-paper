@@ -82,6 +82,20 @@ Body text under an H3.
 
 [^1]: A footnote.
 
+## Code and wide tables
+
+```python
+def adapt(theta, prior_var, day_var, labels):
+    return theta + prior_var / (prior_var + day_var) * labels.mean()
+```
+
+Table: A wide table {#tab:wide}
+
+| Model | Site A | Site B | Site C | Mean days | Note on the result |
+|---|---|---|---|---|---|
+| Generic, 2× size | 9 | 12 | 10 | 10.3 | Slowest at every site |
+| Structured prior | 4 | 6 | 5 | 5.0 | Reaches F1 0.80 first |
+
 ## Equations
 
 A labelled equation is numbered; an unlabelled one is not.

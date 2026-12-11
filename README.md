@@ -197,6 +197,8 @@ The plugin lives in its own repository: [saint0721/srp-citations](https://github
 
 - **Paper tables.** Markdown and Dataview tables get a paper treatment, centered, with quiet rules. An optional red divider row: put `<hr>` in the first cell of an empty row.
 - **Live Preview matches reading view.** Heading rules, table spacing, list bullets, captions, and the reference list look the same while you write.
+- **Bases tables.** Table views of Obsidian Bases get the same paper look as note tables: the note font, no column lines, and the theme's rules above and below.
+- **Phones.** On a phone, wide tables and display equations scroll sideways instead of squeezing or overflowing, and justified text is set left-aligned.
 - **A matching dark mode** with the same structure, not a token-only fallback.
 - **Quiet sidebars.** Both sidebars stay on the paper, with no cards, gradients, or shadows: every list (files, search, tags, outline, bookmarks) uses the same plain rows, a soft tint on hover, and a red underline for the open item. Properties sit as a quiet list under the title.
 - **Plugin styling** for `Dataview`, `Code Styler`, and `make.md` when they are installed. The theme bundles no plugin features, and everything degrades safely without them.
@@ -226,7 +228,7 @@ The theme hides the `<hr>` text and renders that row as a red horizontal divider
 
 ## For contributors
 
-`theme.css` is built from the readable modules in `src/` (`01-base.css` … `10-academic.css`) and minified by `tools/minify.py` (comments and extra whitespace go; the Style Settings block stays). Edit the modules, run `./build.sh`, and commit both; `./build.sh --check` fails when `theme.css` is out of date. Before a release, run `node tools/visual-check.js` with Obsidian open: it lays out the notes in `tests/visual/` with the latest release and with your working copy, in reading view, Live Preview, and PDF, and lists every difference; add `--dark` to check reading view and Live Preview in the dark scheme.
+`theme.css` is built from the readable modules in `src/` (`01-base.css` … `10-academic.css`) and minified by `tools/minify.py` (comments and extra whitespace go; the Style Settings block stays). Edit the modules, run `./build.sh`, and commit both; `./build.sh --check` fails when `theme.css` is out of date. Before a release, run `node tools/visual-check.js` with Obsidian open: it lays out the notes in `tests/visual/` with the latest release and with your working copy, in reading view, Live Preview, and PDF, and lists every difference; add `--dark` to check reading view and Live Preview in the dark scheme. `node tools/contrast-check.js` lists any text below WCAG AA contrast in the light and dark schemes.
 
 ## Included files
 
