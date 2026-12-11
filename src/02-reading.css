@@ -735,3 +735,11 @@ a.tag,
   }
 }
 
+
+/* Equation numbers from SRP Citations (`% {#eq:name}` in a display equation): the note's font and ink, upright */
+body .math-block[data-srp-eq]::after {
+  font-family: var(--srp-font-note);
+  color: var(--srp-text-strong);
+  font-style: normal;
+  font-variant-numeric: lining-nums;
+}
