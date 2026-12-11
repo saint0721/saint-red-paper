@@ -88,9 +88,23 @@
     widows: 3;
   }
 
-  body.srp-print-keep-together .markdown-preview-view .table-wrapper,
+  /* A table moves whole to the next page rather than splitting (the table itself has to say so; its wrapper alone
+     is not enough in Obsidian's PDF export). A table longer than a page still breaks, with its header repeated. */
+  body.srp-print-keep-together .markdown-preview-view :is(table, .table-wrapper, .el-table),
   body.srp-print-keep-together .markdown-preview-view :is(img, figure, .callout, blockquote, pre, .math-block, .mermaid) {
+    break-inside: avoid;
     page-break-inside: avoid;
+  }
+
+  /* captions stay with their table or figure: one above keeps to what follows, one below to what precedes */
+  body.srp-print-keep-together .markdown-preview-view :is(p.srp-table-caption, .srp-caption-block, p.srp-figure-caption.is-above, .srp-figcap-block.is-above) {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  body.srp-print-keep-together .markdown-preview-view :is(p.srp-figure-caption.is-below, .srp-figcap-block.is-below) {
+    break-before: avoid;
+    page-break-before: avoid;
   }
 
   body.srp-print-keep-together .markdown-preview-view thead {

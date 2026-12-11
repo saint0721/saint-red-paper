@@ -154,7 +154,7 @@ settings:
   -
     id: srp-print-keep-together
     title: Keep blocks together in PDF
-    description: Keeps headings with their text and short tables, figures, callouts, and code on one page; long tables repeat their header.
+    description: Keeps headings with their text, moves a table or figure whole to the next page with its caption instead of splitting it, and keeps callouts and code on one page; a table longer than a page repeats its header.
     type: class-toggle
     default: true
   -
