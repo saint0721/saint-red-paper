@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.3 - 2026-12-11
+
+- PDF: a table longer than about a page (more than 30 rows, marked by SRP Citations 1.8.0) starts where it is and breaks with its header repeated, instead of moving to a new page and leaving most of the page before it blank. Shorter tables still move whole to the next page with their caption.
+
 ## 1.3.2 - 2026-12-11
 
 - README: install SRP Citations from its plugin page, whose Install button opens it in Obsidian; the plugin features table covers equations, the reference check, and LaTeX. No change to the theme itself.

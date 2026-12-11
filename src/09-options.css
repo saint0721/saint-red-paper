@@ -96,6 +96,18 @@
     page-break-inside: avoid;
   }
 
+  /* a table of more than 30 rows, about a page (marked by SRP Citations), may break, header repeated, instead of leaving a page
+     mostly blank; its caption still stays with its first rows */
+  body.srp-print-keep-together .markdown-preview-view .srp-long-table {
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+
+  body.srp-print-keep-together .markdown-preview-view table.srp-long-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
   /* captions stay with their table or figure: one above keeps to what follows, one below to what precedes */
   body.srp-print-keep-together .markdown-preview-view :is(p.srp-table-caption, .srp-caption-block, p.srp-figure-caption.is-above, .srp-figcap-block.is-above) {
     break-after: avoid;
