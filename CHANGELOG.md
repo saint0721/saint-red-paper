@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.2 - 2026-12-11
+
+- README: install SRP Citations from its plugin page, whose Install button opens it in Obsidian; the plugin features table covers equations, the reference check, and LaTeX. No change to the theme itself.
+
 ## 1.3.1 - 2026-12-11
 
 - PDF: a table or figure that does not fit at the bottom of a page moves whole to the next page with its caption, instead of splitting (Keep blocks together in PDF, on by default). A table longer than a page still breaks, with its header repeated. Checked in Obsidian 1.15.1.
