@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.2 - 2026-12-11
+
+- Fixed callout colors on Obsidian 1.13 and later, where `--callout-color` holds a full color instead of a bare RGB triplet: callouts no longer lose their title band and icon color. The theme now draws every callout's colors itself, and its remaining `--callout-color` values are full colors (`rgb(...)`). Reported by @saberzero1 (#2).
+- Default callouts (note, info, tip, warning, ...) take the paper frame: a faint wash, square corners, a thin grey rule, and a red icon with a short red rule under a body-colored title; warnings, dangers, and bugs add a red left rule. They print in color and are not split across PDF pages.
+- Paper boxes get a mark per kind: box □, definition ■ (solid rule), hypothesis ◆, research question ?.
+- `summary`, `abstract`, and `tldr` callouts read as a lead block (red left rule, small red title) when the paper-style abstract is off.
+- The figure placeholder keeps its dashed rule in dark mode; edit-mode and property-link pencils take the red accent.
+- Removed the unused `gen`, `commercial`, `baseline`, and `decision` callouts.
+
 ## 1.2.1 - 2026-12-03
 
 - Fixed reference lines in Live Preview: numbers overlapped the text because Live Preview splits the number around its hidden escapes; the hanging indent now comes from an empty box at the start of the line.

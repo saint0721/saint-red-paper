@@ -450,7 +450,7 @@ body {
 
 /* Figure placeholder: `> [!figure] caption` marks where a figure will go; a plain frame, not an accent block */
 .callout[data-callout="figure"] {
-  --callout-color: 120, 120, 120;
+  --callout-color: rgb(120, 120, 120);
   --callout-icon: lucide-image;
   background: rgba(0, 0, 0, 0.018);
   box-shadow: none;
@@ -486,7 +486,7 @@ body {
 /* Summary: `> [!summary]`, `> [!abstract]`, `> [!tldr]` read as a lead block, a faint wash with a red rule on the left
    and a small red title; with Style Settings > Academic > paper-style abstract on, 10-academic.css takes over */
 body:not(.srp-paper-abstract) .callout:is([data-callout="summary"], [data-callout="abstract"], [data-callout="tldr"]) {
-  --callout-color: 120, 120, 120;
+  --callout-color: rgb(120, 120, 120);
   background: rgba(0, 0, 0, 0.018);
   border: 0;
   border-left: 2px solid var(--srp-accent-strong);
@@ -525,7 +525,7 @@ body.theme-dark:not(.srp-paper-abstract) .callout:is([data-callout="summary"], [
 .callout[data-callout="hypothesis"] { --srp-env-label: var(--srp-hypothesis-label); --srp-env-mark: "\25C6"; }
 .callout[data-callout="rq"] { --srp-env-label: var(--srp-rq-label); --srp-env-mark: "?"; }
 .callout:is([data-callout="box"], [data-callout="definition"], [data-callout="hypothesis"], [data-callout="rq"]) {
-  --callout-color: 120, 120, 120;
+  --callout-color: rgb(120, 120, 120);
   --callout-icon: lucide-square;
   box-shadow: none;
   padding: 0.85rem 1.05rem 0.75rem;
