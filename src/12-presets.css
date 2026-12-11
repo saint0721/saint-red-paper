@@ -1,0 +1,321 @@
+/* Document formats for PDF export, chosen per note with `cssclasses`. They change the PDF only; on screen the note
+   keeps the theme's own layout. The theme's look stays: its red accents, table rules, Times text and link color.
+
+   cssclasses: [ieee]    the layout of an IEEE journal paper (IEEEtran, A4): two columns, Times 10pt, "I. INTRODUCTION"
+                         headings, "TABLE I" above tables, "Fig. 1." under figures, page numbers top right.
+   cssclasses: [thesis]  a Korean thesis (Konkuk University graduate school rules, 2021 manual and 2025 checklist):
+                         25mm margins (the rules ask for B5, which Obsidian's export cannot make: it prints at the
+                         size chosen in its dialog, A4 or A5; B5 needs LaTeX or a word processor), a Myeongjo face at 11pt with 190% line spacing, chapter headings 16pt
+                         centered, sections 14pt, captions numbered per chapter (<Table 1-1>), page numbers at the foot.
+   Export at 100% scale (Export to PDF > Downscale) so the point sizes hold. */
+
+/* ---------- IEEE ---------- */
+
+@page srp-ieee {
+  size: A4;
+  margin: 19mm 14mm 24mm 14mm;
+
+  @top-right {
+    content: counter(page);
+    font-family: "SRP Latin", "SUIT", serif;
+    font-size: 8pt;
+    color: #6f6a66;
+  }
+}
+
+@media print {
+  :root:not(#srp-i) .markdown-preview-view.ieee {
+    page: srp-ieee;
+    column-count: 2;
+    column-gap: 4.2mm;
+    column-fill: balance;
+    font-size: 10pt;
+    counter-reset: srp-h2 srp-h3 srp-table srp-figure;
+  }
+
+  :root:not(#srp-i) .markdown-preview-view.ieee :is(p, li, td, th, .callout-content) {
+    font-size: 10pt;
+    line-height: 1.2;
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  /* the title block runs across both columns (SRP Citations marks the block that holds the title) */
+  :root:not(#srp-i) .markdown-preview-view.ieee :is(h1, .srp-title-block, .metadata-container) {
+    column-span: all;
+  }
+
+  :root:not(#srp-i) .markdown-preview-view.ieee h1 {
+    margin: 0 0 1.2em;
+    padding: 0;
+    border: 0;
+    text-align: center;
+    font-size: 22pt;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.15;
+  }
+
+  /* I. INTRODUCTION: centered small caps, the numeral and a short rule in the theme's red */
+  :root:not(#srp-i) .markdown-preview-view.ieee h2 {
+    counter-increment: srp-h2;
+    counter-set: srp-h3 0;
+    margin: 1.1em 0 0.5em;
+    padding: 0;
+    border: 0;
+    text-align: center;
+    font-size: 10pt;
+    font-style: normal;
+    font-weight: 400;
+    font-variant: small-caps;
+    letter-spacing: 0.04em;
+    break-after: avoid;
+  }
+
+  :root:not(#srp-i) .markdown-preview-view.ieee h2::before {
+    content: counter(srp-h2, upper-roman) ". ";
+    color: var(--srp-accent-strong);
+  }
+
+  :root:not(#srp-i) .markdown-preview-view.ieee h2::after {
+    content: "";
+    display: block;
+    width: 2.4em;
+    height: 1px;
+    margin: 0.3em auto 0;
+    background: var(--srp-accent-strong);
+  }
+
+  /* A. Subsection: italic, flush left, the letter in red */
+  :root:not(#srp-i) .markdown-preview-view.ieee h3 {
+    counter-increment: srp-h3;
+    margin: 0.8em 0 0.3em;
+    padding: 0;
+    border: 0;
+    text-align: left;
+    font-size: 10pt;
+    font-style: italic;
+    font-weight: 400;
+    break-after: avoid;
+  }
+
+  :root:not(#srp-i) .markdown-preview-view.ieee h3::before {
+    content: counter(srp-h3, upper-alpha) ". ";
+    color: var(--srp-accent-strong);
+  }
+
+  /* headings that carry their own number, and the reference heading, show no added number */
+  :root:not(#srp-i) .markdown-preview-view.ieee :is(h2, h3).srp-numbered-heading::before,
+  :root:not(#srp-i) .markdown-preview-view.ieee h2:is([data-heading*="References" i], [data-heading*="Bibliography" i], [data-heading*="참고문헌"], [data-heading="출처"])::before {
+    content: none;
+  }
+
+  /* Abstract—: a run-in bold paragraph, the word in the theme's red */
+  :root:not(#srp-i) .markdown-preview-view.ieee .callout:is([data-callout="abstract"], [data-callout="summary"]) {
+    margin: 0 0 0.8em;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  :root:not(#srp-i) .markdown-preview-view.ieee .callout:is([data-callout="abstract"], [data-callout="summary"]) .callout-title {
+    display: none;
+  }
+
+  :root:not(#srp-i) .markdown-preview-view.ieee .callout:is([data-callout="abstract"], [data-callout="summary"]) .callout-content {
+    padding: 0;
+  }
+
+  :root:not(#srp-i) .markdown-preview-view.ieee .callout:is([data-callout="abstract"], [data-callout="summary"]) .callout-content p {
+    font-size: 9pt;
+    font-weight: 700;
+  }
+
+  :root:not(#srp-i) .markdown-preview-view.ieee .callout:is([data-callout="abstract"], [data-callout="summary"]) .callout-content > p:first-child::before {
+    content: "Abstract\2014";
+    font-style: italic;
+    color: var(--srp-accent-strong);
+  }
+
+  /* TABLE I above the table, the caption under it in small caps; tables in 8pt */
+  :root:not(#srp-i) .markdown-preview-view.ieee p.srp-table-caption {
+    counter-increment: srp-table;
+    margin: 0.6em 0 0.3em;
+    text-align: center;
+    font-size: 8pt;
+    font-weight: 400;
+    font-variant: small-caps;
+    letter-spacing: 0.03em;
+  }
+
+  :root:not(#srp-i) .markdown-preview-view.ieee p.srp-table-caption::before {
+    content: "TABLE " counter(srp-table, upper-roman);
+    display: block;
+    font-variant: normal;
+    letter-spacing: 0.06em;
+  }
+
+  :root:not(#srp-i) .markdown-preview-view.ieee :is(table, .table-wrapper) {
+    max-width: 100%;
+  }
+
+  :root:not(#srp-i) .markdown-preview-view.ieee :is(td, th) {
+    font-size: 8pt;
+    line-height: 1.25;
+    padding-top: 0.2em;
+    padding-bottom: 0.2em;
+  }
+
+  /* Fig. 1. under the figure, 8pt, flush left */
+  :root:not(#srp-i) .markdown-preview-view.ieee p.srp-figure-caption {
+    counter-increment: srp-figure;
+    text-align: left;
+    font-size: 8pt;
+    font-weight: 400;
+  }
+
+  :root:not(#srp-i) .markdown-preview-view.ieee p.srp-figure-caption::before {
+    content: "Fig. " counter(srp-figure) ". ";
+  }
+
+  :root:not(#srp-i) .markdown-preview-view.ieee :is(img, .math-block) {
+    max-width: 100%;
+  }
+
+  /* references in 8pt */
+  :root:not(#srp-i) .markdown-preview-view.ieee :is(p.srp-ref-entry, .srp-ref-list > li) {
+    font-size: 8pt;
+    line-height: 1.25;
+  }
+}
+
+/* ---------- Korean thesis ---------- */
+
+@page srp-thesis {
+  size: 182mm 257mm;
+  margin: 25mm;
+
+  @bottom-center {
+    content: counter(page);
+    font-family: "SRP Latin", "SUIT", serif;
+    font-size: 9pt;
+    color: #6f6a66;
+  }
+}
+
+@media print {
+  :root:not(#srp-i) .markdown-preview-view.thesis {
+    page: srp-thesis;
+    --srp-font-note: "SRP Latin", "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", "Batang", serif;
+    --srp-font-heading: "SRP Latin", "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", "Batang", serif;
+    font-size: 11pt;
+    counter-reset: srp-h2 srp-h3 srp-h4 srp-table srp-figure;
+  }
+
+  :root:not(#srp-i) .markdown-preview-view.thesis :is(p, li, .callout-content) {
+    font-size: 11pt;
+    line-height: 1.9;
+    text-align: justify;
+  }
+
+  :root:not(#srp-i) .markdown-preview-view.thesis h1 {
+    border: 0;
+    text-align: center;
+    font-size: 20pt;
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  /* chapter: Ⅰ. bold 16pt centered (the manual's example 3: Ⅰ. / 1. / 1)); captions count per chapter */
+  :root:not(#srp-i) .markdown-preview-view.thesis h2 {
+    counter-increment: srp-h2;
+    counter-set: srp-h3 0 srp-h4 0 srp-table 0 srp-figure 0;
+    margin: 1.6em 0 0.9em;
+    padding: 0;
+    border: 0;
+    text-align: center;
+    font-size: 16pt;
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  :root:not(#srp-i) .markdown-preview-view.thesis h2::before {
+    content: counter(srp-h2, upper-roman) ". ";
+    color: var(--srp-accent-strong);
+  }
+
+  :root:not(#srp-i) .markdown-preview-view.thesis h3 {
+    counter-increment: srp-h3;
+    counter-set: srp-h4 0;
+    margin: 1.2em 0 0.5em;
+    padding: 0;
+    border: 0;
+    font-size: 14pt;
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  :root:not(#srp-i) .markdown-preview-view.thesis h3::before {
+    content: counter(srp-h3) ". ";
+    color: var(--srp-accent-strong);
+  }
+
+  :root:not(#srp-i) .markdown-preview-view.thesis h4 {
+    counter-increment: srp-h4;
+    font-size: 11pt;
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  :root:not(#srp-i) .markdown-preview-view.thesis h4::before {
+    content: counter(srp-h4) ") ";
+    color: var(--srp-accent-strong);
+  }
+
+  :root:not(#srp-i) .markdown-preview-view.thesis :is(h2, h3, h4).srp-numbered-heading::before,
+  :root:not(#srp-i) .markdown-preview-view.thesis h2:is([data-heading*="References" i], [data-heading*="Bibliography" i], [data-heading*="참고문헌"], [data-heading="출처"])::before {
+    content: none;
+  }
+
+  /* <Table 1-1> above the table and <Figure 1-1> under the figure, 11pt; the words come from Style Settings
+     (Table label, Figure label), so a Korean thesis sets them to its own words */
+  :root:not(#srp-i) .markdown-preview-view.thesis p.srp-table-caption {
+    counter-increment: srp-table;
+    font-size: 11pt;
+    text-align: center;
+  }
+
+  :root:not(#srp-i) .markdown-preview-view.thesis p.srp-table-caption::before {
+    content: "<" var(--srp-table-label) " " counter(srp-h2) "-" counter(srp-table) "> ";
+  }
+
+  :root:not(#srp-i) .markdown-preview-view.thesis p.srp-figure-caption {
+    counter-increment: srp-figure;
+    font-size: 11pt;
+    text-align: center;
+  }
+
+  :root:not(#srp-i) .markdown-preview-view.thesis p.srp-figure-caption::before {
+    content: "<" var(--srp-figure-label) " " counter(srp-h2) "-" counter(srp-figure) "> ";
+  }
+
+  :root:not(#srp-i) .markdown-preview-view.thesis :is(td, th) {
+    font-size: 10pt;
+  }
+
+  :root:not(#srp-i) .markdown-preview-view.thesis :is(.footnotes, section.footnotes) {
+    font-size: 9pt;
+  }
+}
+
+/* On screen a formatted note names its captions the way its PDF and its cross-references do (SRP Citations writes
+   the full label: Table I, Fig. 1, <Table 1-1>) */
+@media screen {
+  :root:not(#srp-i) .markdown-preview-view.ieee :is(p.srp-table-caption, p.srp-figure-caption)[data-srp-label]::before {
+    content: attr(data-srp-label) ". ";
+  }
+
+  :root:not(#srp-i) .markdown-preview-view.thesis :is(p.srp-table-caption, p.srp-figure-caption)[data-srp-label]::before {
+    content: attr(data-srp-label) " ";
+  }
+}

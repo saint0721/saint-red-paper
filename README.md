@@ -193,6 +193,17 @@ Without the plugin, numbered boxes show a small grey note on screen saying their
 
 The plugin lives in its own repository: [saint0721/srp-citations](https://github.com/saint0721/srp-citations).
 
+## Document formats for PDF
+
+Give a note a format with `cssclasses` in its properties. The format changes the PDF only (export at 100% scale so the point sizes hold); on screen the note keeps the theme's layout, and the theme's red accents, table rules, and Times text stay in the PDF too.
+
+| `cssclasses` | PDF |
+| --- | --- |
+| `ieee` | The layout of an IEEE journal paper (IEEEtran, A4): two columns, Times 10pt, section headings `I. INTRODUCTION` in small caps with the numeral and a short rule in the theme's red, `A.` subsections in italics, `TABLE I` above tables, `Fig. 1.` under figures, a run-in **Abstract—**, references in 8pt, page numbers top right. |
+| `thesis` | A Korean thesis (following Konkuk University's graduate school rules): 25mm margins, a Myeongjo face at 11pt with 190% line spacing, chapters `I.` bold 16pt centered, sections 14pt, captions numbered per chapter (`<Table 1-1>` above tables, `<Figure 1-1>` under figures, with your Table and Figure labels), page numbers at the foot. The rules ask for B5 paper, which Obsidian's export cannot make (it prints at the size chosen in its dialog), so a final B5 copy needs LaTeX or a word processor. |
+
+With SRP Citations 1.9.0, cross-references follow the format (`Table I`, `<Table 1-1>`), and **Copy note as a LaTeX document** turns an `ieee` note into an IEEEtran journal paper.
+
 ## Also in the theme
 
 - **Paper tables.** Markdown and Dataview tables get a paper treatment, centered, with quiet rules. An optional red divider row: put `<hr>` in the first cell of an empty row.

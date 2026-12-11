@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.0 - 2026-12-11
+
+- Document formats for PDF, per note with `cssclasses`: `ieee` (the layout of an IEEE journal paper: two columns, Times 10pt, `I. INTRODUCTION` headings, `TABLE I` captions, page numbers top right) and `thesis` (a Korean thesis after Konkuk University's rules: Myeongjo 11pt at 190%, chapters 16pt centered, captions numbered per chapter). The theme's red accents and table rules stay. Screen layout is unchanged; captions show the format's numbering with SRP Citations 1.9.0.
+
 ## 1.5.1 - 2026-12-11
 
 - The phone rules key on the window width (600px or less) instead of Obsidian's phone class, so a narrow desktop window gets them too.
