@@ -78,7 +78,7 @@ return out;`;
         const label = `${scheme === 'obsidian' ? 'dark' : 'light'} ${name}`;
         // text styled by another plugin (Code Styler paints its own code background) is listed, not counted
         const own = rows.filter((x) => !x.plugin), other = rows.filter((x) => x.plugin);
-        if (other.length) console.log(`${label}: ${other.length} below WCAG AA in code styled by Code Styler (its background setting, not the theme)`);
+        if (other.length) { console.log(`${label}: ${other.length} below WCAG AA in code styled by Code Styler (its colour settings, not the theme)`); for (const x of other) console.log(`  ${x.ratio}:1 ${x.el} "${x.text}" ${x.color} on ${x.bg}`); }
         if (!own.length) { console.log(`${label}: all theme text passes`); continue; }
         total += own.length;
         console.log(`\n${label}: ${own.length} below WCAG AA`);
