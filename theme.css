@@ -203,42 +203,42 @@ settings:
   -
     id: srp-box-label
     title: Box label
-    description: Label before the number of a `> [!box]` callout (Box 1, 상자 1).
+    description: Label before the number of a `> [!box]` callout (Box 1).
     type: variable-text
     default: Box
     quotes: true
   -
     id: srp-definition-label
     title: Definition label
-    description: Label before the number of a `> [!definition]` box (Definition 1, 정의 1).
+    description: Label before the number of a `> [!definition]` box (Definition 1).
     type: variable-text
     default: Definition
     quotes: true
   -
     id: srp-hypothesis-label
     title: Hypothesis label
-    description: Label before the number of a `> [!hypothesis]` box (Hypothesis 1, 가설 1).
+    description: Label before the number of a `> [!hypothesis]` box (Hypothesis 1).
     type: variable-text
     default: Hypothesis
     quotes: true
   -
     id: srp-rq-label
     title: Research question label
-    description: Label before the number of a `> [!rq]` box (Research Question 1, 연구질문 1).
+    description: Label before the number of a `> [!rq]` box (Research Question 1).
     type: variable-text
     default: Research Question
     quotes: true
   -
     id: srp-equation-label
     title: Equation label
-    description: Label before an equation number in a cross-reference, `@eq:name` (Eq. (1), 식 (1)). The equation itself shows (1).
+    description: Label before an equation number in a cross-reference, `@eq:name` (Eq. (1)). The equation itself shows (1).
     type: variable-text
     default: Eq.
     quotes: true
   -
     id: srp-reference-list
     title: Reference list layout
-    description: With SRP Citations, reference lists under a References, Bibliography, 참고문헌, or 출처 heading drop bullets and use a hanging indent.
+    description: With SRP Citations, reference lists under a References or Bibliography heading (or its Korean equivalent) drop bullets and use a hanging indent.
     type: class-toggle
     default: true
   -

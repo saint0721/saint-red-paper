@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.1 - 2026-12-11
+
+- PDF: a table or figure that does not fit at the bottom of a page moves whole to the next page with its caption, instead of splitting (Keep blocks together in PDF, on by default). A table longer than a page still breaks, with its header repeated. Checked in Obsidian 1.15.1.
+- Equation numbers from SRP Citations use the note font and ink.
+- Style Settings descriptions are in English only.
+
 ## 1.3.0 - 2026-12-11
 
 - Page numbers in PDF (Style Settings > PDF export, off by default): `page / pages` at the bottom of each page. It uses a named page, so the setting can switch it, which a plain `@page` rule cannot. The export dialog's margin must not be None.
@@ -50,7 +56,7 @@
 ### Research writing
 - Added paper boxes in the style of LaTeX `amsthm`: `> [!box]`, `> [!definition]`, `> [!hypothesis]`, and `> [!rq]` share one frame (faint wash, square corners, dashed grey rule, italic title led by a red square, red list markers) and are not split across PDF pages. The plain box is unnumbered; the others are numbered per kind, with their labels in Style Settings.
 - Added a Booktabs table style (Tables), also available to one note with `cssclasses: [booktabs]`.
-- PDF heading numbering skips headings that already carry their own number (`1.`, `2.1`, `II.`), so they no longer print twice (`1. 1. Introduction`). The reference list heading (References, Bibliography, 참고문헌, 출처) stays unnumbered.
+- PDF heading numbering skips headings that already carry their own number (`1.`, `2.1`, `II.`), so they no longer print twice (`1. 1. Introduction`). The reference list heading (References, Bibliography, or the Korean equivalents) stays unnumbered.
 - Reference lines written one per line without bullets (`\[1\] …`) keep their hanging indent in reading view and PDF, one entry per line.
 - PDF numbering counts only tables with a caption (`Table: …`), as with LaTeX `\caption`: an uncaptioned table, such as a note's opening overview table, no longer prints a bare `Table n`.
 - Inline code prints in body ink and weight in PDF, Code Styler included.
@@ -62,7 +68,7 @@
 - Kept a figure caption with the figure above it.
 - Marks headings that already start with a number (`1.`, `2.1`, `II.`) so the theme's PDF numbering leaves them alone.
 - Table numbers for `@tab:` references count only captioned tables, matching the PDF.
-- PDF export: figure captions under image tables (`그림: …`) and one-per-line reference entries now work in PDF too; export renders the whole note without section info, so both are matched by their text there.
+- PDF export: figure captions under image tables (`Figure: …`) and one-per-line reference entries now work in PDF too; export renders the whole note without section info, so both are matched by their text there.
 - Marks the note's `# Title` with its date for the theme's PDF title.
 - Splits reference lines written one per line into one paragraph per entry in reading view; with strict line breaks on they used to run together.
 

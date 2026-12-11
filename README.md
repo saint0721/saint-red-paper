@@ -89,10 +89,10 @@ Turn the paper options on in `Settings -> Style Settings -> Saint Red Paper`. Al
 | Academic | Smaller table text | Table text one step smaller than body text | Off |
 | Academic | Paper-style footnotes | Small superscript marks; the footnote list sits under a short rule in smaller text | Off |
 | Academic | Paper-style abstract callout | `> [!abstract]` becomes an indented block with a centered Abstract heading | Off |
-| Academic | Reference list layout | With SRP Citations, the reference list under a heading named References, Bibliography, 참고문헌, or 출처 drops its bullets and uses a hanging indent | On |
+| Academic | Reference list layout | With SRP Citations, the reference list under a heading named References or Bibliography (or its Korean equivalent) drops its bullets and uses a hanging indent | On |
 | Academic | Number headings, tables, and figures in PDF | H2 becomes `1.`, H3 `1.1`; captioned tables get `Table n` and images `Figure n` | Off |
-| Academic | Table label / Figure label | Words used in those labels, for example `Tab.` and `Fig.`, or `표` and `그림` | Table / Figure |
-| Academic | Box / Definition / Hypothesis / Research question label | Words before a box number, for example `가설` and `연구질문` | Box / Definition / Hypothesis / Research Question |
+| Academic | Table label / Figure label | Words used in those labels, for example `Tab.` and `Fig.` | Table / Figure |
+| Academic | Box / Definition / Hypothesis / Research question label | Words before a box number, for example `H` or `RQ` | Box / Definition / Hypothesis / Research Question |
 | Academic | Plain internal links in PDF | Links to other notes print as plain text, since they do not open outside the vault | Off |
 | Academic | Horizontal rule starts a new PDF page | A `---` line becomes a page break in PDF | Off |
 | Academic | Paper title in PDF | A leading `# Title` prints centered and larger, with the note's date (`updated`, `date`, or `created` property) under it | Off |
@@ -128,9 +128,9 @@ As @tab:layers and @fig:cell show, ...
 | You write | You see |
 | --- | --- |
 | `[3]`, `[1, 2]` | A citation number in the link color |
-| `Table: caption` (or `표: 설명`), a blank line, then the table | A centered table title, numbered `Table 1. caption` when numbering is on; Live Preview collapses the blank line so the title sits on the table |
+| `Table: caption` (the Korean word for Table also works), a blank line, then the table | A centered table title, numbered `Table 1. caption` when numbering is on; Live Preview collapses the blank line so the title sits on the table |
 | A table without a caption | The table, unnumbered (a note's opening overview table, for example) |
-| An image in a one-cell table with `Figure: caption` (or `그림: 설명`) below or above | The image centered without table rules, the caption styled like a table caption and numbered with the figures |
+| An image in a one-cell table with `Figure: caption` (the Korean word for Figure also works) below or above | The image centered without table rules, the caption styled like a table caption and numbered with the figures |
 | `![[image.png\|caption]]` | A caption under the image, numbered `Figure 1. caption` when numbering is on |
 | `{#tab:name}`, `{#fig:name}` at the end of a caption | A name for the table or figure (hidden in the view) |
 | `@tab:name`, `@fig:name` in the text | The current number, for example `Table 1`; a name that does not exist shows in red |
@@ -163,7 +163,7 @@ As @hyp:main predicts, ... @rq:core asks ...
 | `> [!box] Title` | An unnumbered box with its title |
 | `> [!definition]`, `> [!hypothesis]`, `> [!rq]` | `Definition 1.`, `Hypothesis 1.`, `Research Question 1.` before the title, numbered per kind in reading order (labels in Style Settings) |
 | `{#hyp:name}` (or `box:`, `def:`, `rq:`) at the end of the title line | A name for the box (hidden in the view) |
-| `@hyp:name` in the text | `Hypothesis 1` (a plain box shows its title); a particle glued to the reference, as in `@hyp:main은`, stays plain text |
+| `@hyp:name` in the text | `Hypothesis 1` (a plain box shows its title); a Korean particle glued to the reference stays plain text |
 
 Numbers and references need SRP Citations; without it the boxes keep their frame and titles.
 

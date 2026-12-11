@@ -23,7 +23,7 @@
     content: counter(srp-h2) "." counter(srp-h3) " ";
   }
 
-  /* A heading that already starts with its own number ("1. 바탕", "2.1 ...") keeps only that number.
+  /* A heading that already starts with its own number ("1. Background", "2.1 ...") keeps only that number.
    * SRP Citations marks such headings; without the plugin they get both numbers, as before. */
   body.srp-print-numbering .markdown-preview-view :is(h2, h3).srp-numbered-heading::before {
     content: none;
@@ -308,7 +308,7 @@ body :is(.markdown-preview-view, .markdown-rendered) p.srp-table-caption.srp-tab
 }
 
 /* Figures laid out with a table (`| ![[img]] |` + `| :---: |`): centered, no table rules,
-   caption `그림: …` above or below in the same style as a table caption (data from SRP Citations) */
+   caption (`Figure: …`) above or below in the same style as a table caption (data from SRP Citations) */
 :root:not(#srp-i) :is(.markdown-preview-view table.srp-figure-table, .markdown-rendered table.srp-figure-table, .markdown-source-view.mod-cm6 .cm-table-widget.srp-figure-widget table) { margin-left: auto; margin-right: auto; width: auto; border: none; box-shadow: none; background: none; }
 :root:not(#srp-i) :is(.markdown-preview-view table.srp-figure-table, .markdown-rendered table.srp-figure-table, .markdown-source-view.mod-cm6 .cm-table-widget.srp-figure-widget table) :is(thead, tbody, tr, th, td) { border: none; background: none; box-shadow: none; text-align: center; }
 :is(.markdown-preview-view table.srp-figure-table, .markdown-rendered table.srp-figure-table, .markdown-source-view.mod-cm6 .cm-table-widget.srp-figure-widget table) :is(th, td) {
